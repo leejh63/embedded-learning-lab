@@ -12,3 +12,7 @@
 - 관련 Errata
 - 적용한 실습 또는 분석 문서
 - 문서 간 충돌과 최종 판단 근거
+
+## 자료 목록
+
+- [S32K144 GPIO Document Index](s32k144-gpio-document-index.md)

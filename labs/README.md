@@ -6,3 +6,9 @@
 실습 문서에는 가능한 한 대상 MCU, 보드, IDE, RTD 버전, 사용 장비,
 예상 결과 및 정상 판정 기준을 기록합니다. 실제 측정 결과는
 [`results/`](../results/)에 분리하여 기록합니다.
+
+## 실습 목록
+
+### S32K144
+
+- [GPIO Input and Output Polling](s32k144/gpio-input-output-polling.md)
