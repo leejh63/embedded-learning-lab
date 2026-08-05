@@ -1,0 +1,88 @@
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor and temporary files
+*.swp
+*.swo
+*~
+*.tmp
+*.bak
+*.orig
+
+# IDE workspace data
+.metadata/
+RemoteSystemsTempFiles/
+.idea/
+.vscode/
+
+# S32 Design Studio build directories
+**/Debug/
+**/Release/
+**/Ram_Debug/
+**/Ram_Release/
+**/build/
+**/Build/
+**/out/
+
+# Compiled objects and dependencies
+*.o
+*.obj
+*.d
+*.a
+*.lib
+
+# Executables and firmware images
+*.elf
+*.axf
+*.hex
+*.srec
+*.s19
+*.mot
+*.bin
+
+# Build reports
+*.map
+*.lst
+*.su
+*.cyclo
+
+# Logs and generated databases
+*.log
+compile_commands.json
+
+# Python helpers
+__pycache__/
+*.py[cod]
+
+# Local-only material
+.local/
+private/
+local-notes/
+reference-files/
+vendor-docs/
+
+# Credentials and environment files
+.env
+.env.*
+*.pem
+*.key
+
+# Archives
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
+
+# Keep intentional experiment artifacts under results
+!results/**/*.map
+!results/**/*.log
+
+# Do not ignore S32 Design Studio project reproduction files:
+# .project
+# .cproject
+# .settings/
+# Project_Settings/
+# Generated_Code/
