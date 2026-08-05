@@ -7,4 +7,11 @@
 [`results/`](../results/), 오류 해결 과정은 [`debugging/`](../debugging/)에서
 관리합니다.
 
+## 문서 목록
+
+### S32K144
+
+- GPIO
+  - [GPIO Pin Control과 Register 구조](s32k144/gpio/gpio-registers-and-pin-control.md)
+
 주제가 실제로 추가될 때 필요한 하위 디렉터리를 생성합니다.

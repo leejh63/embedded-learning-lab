@@ -34,6 +34,7 @@ RTD 또는 SDK 드라이버
 ### S32K144
 
 - MCU: NXP S32K144
+- Board: S32K144EVB-Q100
 - IDE: S32 Design Studio 3.6.6
 - RTD: S32K1_S32M24x RTD AUTOSAR R21-11 3.0.0 QLP06
 - 역할: 주요 학습 및 실습 대상
@@ -61,6 +62,15 @@ S32K344는 S32K3 계열이므로 S32K144용 S32K1 RTD 설정과 API를 그대로
 | [`references/`](references/) | 공식 문서, Revision 및 Errata 기록 |
 | [`assets/`](assets/) | 이미지, 파형 및 다이어그램 |
 | [`templates/`](templates/) | 문서 유형별 작성 템플릿 |
+
+## 현재 학습 문서
+
+### GPIO
+
+- 개념: [S32K144 GPIO Pin Control과 Register 구조](curriculum/s32k144/gpio/gpio-registers-and-pin-control.md)
+- 실습: [GPIO Input and Output Polling Lab](labs/s32k144/gpio-input-output-polling.md)
+- 코드: [GPIO Polling and Rising Edge Toggle](examples/s32k144/gpio-polling-edge-toggle/)
+- 자료: [S32K144 GPIO Document Index](references/s32k144-gpio-document-index.md)
 
 ## 주요 학습 범위
 

@@ -5,13 +5,19 @@
 ## Phase 1. GPIO와 하드웨어 기초
 
 - [ ] 전압, 전류, 저항 및 전력
-- [ ] 디지털 입력 임계 전압
-- [ ] Pull-up과 Pull-down
+- [x] 디지털 입력 임계 전압
+- [x] Pull-up과 Pull-down
 - [ ] Push-pull과 Open-drain
-- [ ] S32K144 Pin Multiplexing
-- [ ] GPIO 입력 및 출력 레지스터
-- [ ] LED와 스위치 실습
+- [x] S32K144 Pin Multiplexing
+- [x] GPIO 입력 및 출력 레지스터
+- [x] LED와 스위치 실습
 - [ ] 출력 전압과 주기 측정
+
+관련 문서:
+
+- [GPIO Register 구조](curriculum/s32k144/gpio/gpio-registers-and-pin-control.md)
+- [GPIO Polling 실습](labs/s32k144/gpio-input-output-polling.md)
+- [GPIO 예제 코드](examples/s32k144/gpio-polling-edge-toggle/)
 
 ## Phase 2. Clock와 Interrupt
 
