@@ -72,6 +72,16 @@ S32K344는 S32K3 계열이므로 S32K144용 S32K1 RTD 설정과 API를 그대로
 - 코드: [GPIO Polling and Rising Edge Toggle](examples/s32k144/gpio-polling-edge-toggle/)
 - 자료: [S32K144 GPIO Document Index](references/s32k144-gpio-document-index.md)
 
+### Clock와 LPIT
+
+- Clock Source: [S32K144 Clock Sources and Oscillators](curriculum/s32k144/clock/clock-sources-and-oscillators.md)
+- Clock Tree: [S32K144 SPLL, Clock Tree and Clock Domains](curriculum/s32k144/clock/spll-clock-tree-and-clock-domains.md)
+- LPIT: [S32K144 LPIT Architecture, Registers and Modes](curriculum/s32k144/lpit/lpit-architecture-registers-and-modes.md)
+- Polling: [Polling, Super Loop and Software Debounce](curriculum/s32k144/lpit/polling-super-loop-and-debounce.md)
+- 실습: [Clock and LPIT Polling RGB Mode](labs/s32k144/clock-lpit-polling-rgb-mode.md)
+- 코드: [Clock and LPIT Polling RGB Mode Example](examples/s32k144/clock-lpit-polling-rgb-mode/)
+- 자료: [S32K144 Clock and LPIT Document Index](references/s32k144-clock-lpit-document-index.md)
+
 ## 주요 학습 범위
 
 - 전기·전자 기초와 회로 분석

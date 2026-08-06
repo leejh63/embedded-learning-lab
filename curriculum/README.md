@@ -13,5 +13,10 @@
 
 - GPIO
   - [GPIO Pin Control과 Register 구조](s32k144/gpio/gpio-registers-and-pin-control.md)
-
+- Clock
+  - [Clock Sources and Oscillators](s32k144/clock/clock-sources-and-oscillators.md)
+  - [SPLL, Clock Tree and Clock Domains](s32k144/clock/spll-clock-tree-and-clock-domains.md)
+- LPIT
+  - [LPIT Architecture, Registers and Modes](s32k144/lpit/lpit-architecture-registers-and-modes.md)
+  - [Polling, Super Loop and Software Debounce](s32k144/lpit/polling-super-loop-and-debounce.md)
 주제가 실제로 추가될 때 필요한 하위 디렉터리를 생성합니다.
