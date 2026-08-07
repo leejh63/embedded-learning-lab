@@ -18,3 +18,4 @@
 
 - [GPIO Polling and Rising Edge Toggle](s32k144/gpio-polling-edge-toggle/)
 - [Clock and LPIT Polling RGB Mode](s32k144/clock-lpit-polling-rgb-mode/)
+- [LPIT Interrupt](s32k144/lpit-interrupt/)

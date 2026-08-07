@@ -19,6 +19,8 @@
 - LPIT
   - [LPIT Architecture, Registers and Modes](s32k144/lpit/lpit-architecture-registers-and-modes.md)
   - [Polling, Super Loop and Software Debounce](s32k144/lpit/polling-super-loop-and-debounce.md)
+- Interrupt
+  - [Interrupt Routing, NVIC and Vector Table](s32k144/interrupts/interrupt-routing-nvic-and-vector-table.md)
 - Register Reference
   - [S32K144 Register Reference](s32k144/register-reference/README.md)
   - [Register Master Index](s32k144/register-reference/register-index.md)

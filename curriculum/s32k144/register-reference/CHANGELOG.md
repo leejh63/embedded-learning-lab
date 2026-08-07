@@ -131,3 +131,12 @@ open-issues.md
 - RTD Header symbol
 
 따라서 S32K344 실습에 들어갈 때는 같은 문서 양식을 사용하되 `S32K344 device-specific` 항목을 별도 확인하여 비교표로 추가한다.
+
+### LPIT Interrupt 자료 연계 — 2026-08-07
+
+- Interrupt 일반 개념을 `curriculum/s32k144/interrupts/`로 분리했다.
+- LPIT IRQ 실습, 예제 코드, Vector Table Debugging, Interrupt Reference Index를 별도 문서로 구성했다.
+- 기존 Register 항목의 `Tracking origin=baseline-import`는 변경하지 않았다.
+- Day/과제 번호를 Register Reference 버전 체계로 사용하지 않는다.
+- `PROJECT-001`, `OPEN-005`, `CORRECTION-001/002`를 관련 문서에 연결했다.
+- Cookbook의 40 MHz LPIT 설명과 Interrupt example `TVAL=80,000,000`의 불일치를 `SOURCE-CONFLICT-001`로 Reference Index에 기록했다.

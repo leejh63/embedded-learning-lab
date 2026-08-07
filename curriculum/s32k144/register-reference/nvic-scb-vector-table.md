@@ -578,3 +578,13 @@ exception return
 ```
 
 이 흐름을 계층별로 분리해 이해해야 한다.
+
+## 관련 Interrupt 문서
+
+- [Interrupt Routing, NVIC and Vector Table](../interrupts/interrupt-routing-nvic-and-vector-table.md)
+- [LPIT Interrupt Lab](../../../labs/s32k144/lpit-interrupt.md)
+- [LPIT Interrupt Example](../../../examples/s32k144/lpit-interrupt/)
+- [LPIT Interrupt Vector Table Debugging](../../../debugging/s32k144/lpit-interrupt-vector-table.md)
+- [Interrupt Document Index](../../../references/s32k144-interrupt-document-index.md)
+
+특정 build의 VTOR runtime value, 초기 Vector[64] target, runtime Vector64 install은 architecture constant가 아니라 `PROJECT-001`의 project evidence로만 유지한다.

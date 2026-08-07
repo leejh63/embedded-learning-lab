@@ -570,3 +570,15 @@ NVIC: IRQ48 enabled
 ```
 
 이 순서로 보면 원인을 빠르게 좁힐 수 있다.
+
+## 관련 Interrupt 문서
+
+LPIT Register 자체의 조회 정보와 Interrupt 학습 문서를 분리한다.
+
+- [Interrupt Routing, NVIC and Vector Table](../interrupts/interrupt-routing-nvic-and-vector-table.md)
+- [LPIT Interrupt Lab](../../../labs/s32k144/lpit-interrupt.md)
+- [LPIT Interrupt Example](../../../examples/s32k144/lpit-interrupt/)
+- [Vector Table Debugging](../../../debugging/s32k144/lpit-interrupt-vector-table.md)
+- [Interrupt Document Index](../../../references/s32k144-interrupt-document-index.md)
+
+현재 Interrupt 실습에서 `MSR`, `MIER`, `TVAL`, `CVAL`, `TCTRL`이 다시 사용되었지만 이 항목들의 `Tracking origin`은 기존 `baseline-import`를 유지한다. 실습은 Reference의 버전 기준이 아니라 관련 Runtime/Usage evidence다.

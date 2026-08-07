@@ -72,7 +72,7 @@ S32K344는 S32K3 계열이므로 S32K144용 S32K1 RTD 설정과 API를 그대로
 - 코드: [GPIO Polling and Rising Edge Toggle](examples/s32k144/gpio-polling-edge-toggle/)
 - 자료: [S32K144 GPIO Document Index](references/s32k144-gpio-document-index.md)
 
-### Clock와 LPIT
+### Clock와 LPIT Polling
 
 - Clock Source: [S32K144 Clock Sources and Oscillators](curriculum/s32k144/clock/clock-sources-and-oscillators.md)
 - Clock Tree: [S32K144 SPLL, Clock Tree and Clock Domains](curriculum/s32k144/clock/spll-clock-tree-and-clock-domains.md)
@@ -81,6 +81,14 @@ S32K344는 S32K3 계열이므로 S32K144용 S32K1 RTD 설정과 API를 그대로
 - 실습: [Clock and LPIT Polling RGB Mode](labs/s32k144/clock-lpit-polling-rgb-mode.md)
 - 코드: [Clock and LPIT Polling RGB Mode Example](examples/s32k144/clock-lpit-polling-rgb-mode/)
 - 자료: [S32K144 Clock and LPIT Document Index](references/s32k144-clock-lpit-document-index.md)
+
+### Interrupt와 LPIT IRQ
+
+- 개념: [Interrupt Routing, NVIC and Vector Table](curriculum/s32k144/interrupts/interrupt-routing-nvic-and-vector-table.md)
+- 실습: [LPIT Interrupt Lab](labs/s32k144/lpit-interrupt.md)
+- 코드: [LPIT Interrupt Example](examples/s32k144/lpit-interrupt/)
+- 디버깅: [LPIT Interrupt Vector Table Debugging](debugging/s32k144/lpit-interrupt-vector-table.md)
+- 자료: [S32K144 Interrupt Document Index](references/s32k144-interrupt-document-index.md)
 
 ### S32K144 Register Reference
 

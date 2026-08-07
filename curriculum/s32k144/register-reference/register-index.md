@@ -142,3 +142,17 @@ RCM/Reset
 ```
 
 사용하지 않은 Peripheral을 미리 수백 개 나열하지 않는다. 신규 항목은 **Reference에 처음 추가된 날짜/출처와 검증 근거**를 함께 기록한다. 관련 Lab이 있으면 별도 링크로 연결하지만 Lab 순서를 Reference의 버전 체계로 사용하지 않는다.
+
+## Related Evidence Index
+
+기존 baseline 항목의 `Tracking origin`은 변경하지 않고 새 실습/디버깅 자료를 **관련 증거**로 연결한다.
+
+| Item | Related evidence |
+|---|---|
+| `LPIT.MSR` | [LPIT Interrupt Lab](../../../labs/s32k144/lpit-interrupt.md), [Example](../../../examples/s32k144/lpit-interrupt/) |
+| `LPIT.MIER` | [LPIT Interrupt Lab](../../../labs/s32k144/lpit-interrupt.md) |
+| `LPIT.TVAL/CVAL/TCTRL` | [LPIT Interrupt Lab](../../../labs/s32k144/lpit-interrupt.md) |
+| `NVIC.ISER/ICPR/IPR` | [Interrupt Concept](../interrupts/interrupt-routing-nvic-and-vector-table.md), [LPIT Interrupt Lab](../../../labs/s32k144/lpit-interrupt.md) |
+| `IRQ48 → Vector[64]` | [Interrupt Concept](../interrupts/interrupt-routing-nvic-and-vector-table.md) |
+| `SCB.VTOR` | [Interrupt Concept](../interrupts/interrupt-routing-nvic-and-vector-table.md), [Vector Debugging](../../../debugging/s32k144/lpit-interrupt-vector-table.md) |
+| Project RAM Vector install | [Vector Debugging](../../../debugging/s32k144/lpit-interrupt-vector-table.md), `PROJECT-001` |
