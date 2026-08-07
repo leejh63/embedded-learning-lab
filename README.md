@@ -82,6 +82,17 @@ S32K344는 S32K3 계열이므로 S32K144용 S32K1 RTD 설정과 API를 그대로
 - 코드: [Clock and LPIT Polling RGB Mode Example](examples/s32k144/clock-lpit-polling-rgb-mode/)
 - 자료: [S32K144 Clock and LPIT Document Index](references/s32k144-clock-lpit-document-index.md)
 
+### S32K144 Register Reference
+
+실습과 독립적으로 누적 관리하는 Register/Field/Raw Value 기준선입니다.
+
+- [Register Reference 시작](curriculum/s32k144/register-reference/README.md)
+- [Register Master Index](curriculum/s32k144/register-reference/register-index.md)
+- [Open Issues](curriculum/s32k144/register-reference/open-issues.md)
+- [Register Document Index](references/s32k144-register-document-index.md)
+
+기존 항목은 `baseline-import`로 관리하며, 새 학습에서 기존 항목이 재사용되어도 최초 추적점을 과거 Day/과제 번호로 소급 변경하지 않습니다.
+
 ## 주요 학습 범위
 
 - 전기·전자 기초와 회로 분석
@@ -117,8 +128,7 @@ S32K344는 S32K3 계열이므로 S32K144용 S32K1 RTD 설정과 API를 그대로
 | `fault-tested` | 오류 조건 재현 |
 | `cross-checked` | 다른 MCU 또는 드라이버와 비교 |
 
-코드가 빌드되거나 실행된 것만으로 모든 검증이 완료된 것으로 표현하지
-않습니다.
+코드가 빌드되거나 실행된 것만으로 모든 검증이 완료된 것으로 표현하지 않습니다.
 
 ## 시작 문서
 
@@ -126,6 +136,7 @@ S32K344는 S32K3 계열이므로 S32K144용 S32K1 RTD 설정과 API를 그대로
 - [학습 로드맵](ROADMAP.md)
 - [개념 문서 템플릿](templates/concept-template.md)
 - [실습 문서 템플릿](templates/lab-template.md)
+- [Register Entry 템플릿](templates/register-entry-template.md)
 - [측정 결과 템플릿](templates/result-template.md)
 - [디버깅 기록 템플릿](templates/debugging-template.md)
 
