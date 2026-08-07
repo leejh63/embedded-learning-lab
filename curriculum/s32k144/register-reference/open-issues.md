@@ -120,7 +120,7 @@ SRAML_RETEN / SRAMU_RETEN
 
 1. Rev.14.2 LPIT initialization/access section 직접 확인
 2. 현재 RTD Header의 `MSR`, `MCR` access qualifier/field macro 확인
-3. 필요 시 LPIT Register Reference와 관련 Lab/Debugging 문서 동시 수정
+3. 필요 시 [LPIT Register Reference](lpit-registers.md), [LPIT Interrupt Lab](../../../labs/s32k144/lpit-interrupt.md), [Vector Debugging](../../../debugging/s32k144/lpit-interrupt-vector-table.md) 동시 수정
 
 ## PROJECT-001 — RAM Vector Table and runtime IRQ48 installation
 
@@ -136,6 +136,8 @@ runtime → LPIT0_Ch0_IRQHandler 설치
 이것은 S32K144 하드웨어가 강제하는 유일한 방법이 아니다. 다른 project는 static vector, weak override, RTD IntCtrl 또는 RTOS vector management를 사용할 수 있다.
 
 `VTOR value = 0x1FFF8800`과 같은 값도 architecture constant가 아니라 build 관찰값으로만 기록한다.
+
+관련 사례: [LPIT Interrupt Vector Table Debugging](../../../debugging/s32k144/lpit-interrupt-vector-table.md)
 
 ## CORRECTION-001 — DSB/ISB after vector entry write
 
