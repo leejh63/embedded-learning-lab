@@ -1,0 +1,134 @@
+---
+title: S32K144 Register Reference
+document_type: reference
+status: draft
+target_mcu:
+  - S32K144
+board: S32K144EVB-Q100
+environment:
+  ide: S32 Design Studio 3.6.6
+  rtd: S32K1_S32M24x RTD AUTOSAR R21-11 3.0.0 QLP06
+scope: mixed
+verification:
+  document_checked: false
+  code_tested: false
+  register_checked: false
+  hardware_tested: false
+  measured: false
+  fault_tested: false
+last_verified: 2026-08-07
+---
+# S32K144 Register Reference
+
+이 디렉터리는 S32K144 학습 중 실제로 등장한 Register, Field, Encoding, Access Semantic, Raw Value와 확인 이슈를 **지속적으로 누적하는 Living Reference**다. Day 실습의 순서를 따라가는 문서가 아니라, 여러 실습이 공통으로 참조하는 조회 기준선이다.
+
+## 역할 경계
+
+```text
+Concept 문서      → 왜 그런 구조인지, Hardware가 어떻게 동작하는지
+Register Reference → Register/Field/Access/Encoding/Raw Decode의 기준 설명
+Lab 문서          → 특정 실습에서 어떤 값과 순서로 사용했는지
+Debugging 문서    → 실제 실패 현상, 원인, 관찰값과 해결 과정
+```
+
+동일 내용을 여러 파일에 완전히 복제하지 않는다. Reference는 스스로 해석 가능한 최소 설명을 유지하되, 장문의 원리 설명은 기존 Concept 문서로 연결한다.
+
+## 현재 기준 환경
+
+| 항목 | 값 |
+|---|---|
+| MCU | S32K144 |
+| Board | S32K144EVB-Q100 |
+| IDE | S32 Design Studio 3.6.6 |
+| RTD | S32K1_S32M24x RTD AUTOSAR R21-11 3.0.0 QLP06 |
+| 최신 RM 식별정보 | S32K1xx MCU Family Reference Manual Rev. 14.2, 2026-02-10 |
+| 최신 Data Sheet 식별정보 | S32K1xx Data Sheet Rev. 15, 2026-03-05 |
+| 실제 MCU Mask Set | 추가 확인 필요 |
+
+## 문서 목록
+
+| 문서 | 역할 |
+|---|---|
+| [Register Access Fundamentals](register-access-fundamentals.md) | MMIO, pointer syntax, Field, Mask, Access Type, RMW |
+| [GPIO / PORT / PCC Registers](gpio-port-pcc-registers.md) | GPIO/PORT/PCC lookup |
+| [WDOG Registers](wdog-registers.md) | Watchdog command/control lookup |
+| [SCG Clock Registers](scg-clock-registers.md) | SOSC/SPLL/RCCR/CSR lookup |
+| [LPIT Registers](lpit-registers.md) | LPIT module/channel/status/interrupt lookup |
+| [NVIC / SCB / Vector Table](nvic-scb-vector-table.md) | Cortex-M interrupt controller와 VTOR lookup |
+| [Startup / SIM / Assembly](startup-sim-and-assembly.md) | Startup에서 관찰된 symbol과 chip-specific 항목 |
+| [Raw Value Catalog](raw-value-catalog.md) | Raw hexadecimal value 빠른 역조회 |
+| [Glossary](glossary.md) | Register/MCU 용어 |
+| [Register Index](register-index.md) | 전체 Coverage/Verification/출처/실습 추적 |
+| [Open Issues](open-issues.md) | 미해결 충돌, 보정 필요 항목, 프로젝트 전용 관찰 |
+| [Change Log](CHANGELOG.md) | Reference 의미 변경 이력 |
+
+## 관련 Concept와 Lab
+
+- [GPIO Pin Control과 Register 구조](../gpio/gpio-registers-and-pin-control.md)
+- [Clock Sources and Oscillators](../clock/clock-sources-and-oscillators.md)
+- [SPLL, Clock Tree and Clock Domains](../clock/spll-clock-tree-and-clock-domains.md)
+- [LPIT Architecture, Registers and Modes](../lpit/lpit-architecture-registers-and-modes.md)
+- [GPIO Input and Output Polling Lab](../../../labs/s32k144/gpio-input-output-polling.md)
+- [Clock and LPIT Polling RGB Mode Lab](../../../labs/s32k144/clock-lpit-polling-rgb-mode.md)
+- [공식 자료 인덱스](../../../references/s32k144-register-document-index.md)
+
+## 추적 규칙
+
+이 Reference의 **현재 내용은 과제/실습 순서와 무관한 초기 기준선(`baseline-import`)** 으로 취급한다. 기존 항목에 과거 과제 번호를 소급하여 최초 출처로 부여하지 않는다.
+
+앞으로 새로운 학습 자료, Lab 또는 코드에서 Register/Field가 등장하면 다음 순서를 따른다.
+
+1. `register-index.md`에서 기존 항목을 검색한다.
+2. 기존 항목이면 새 자료가 추가로 확인한 내용만 보강한다.
+3. 신규 항목이면 해당 Module 문서와 Index에 추가한다.
+4. Raw literal을 사용했다면 `raw-value-catalog.md`에 연결한다.
+5. 최신 RM/Header/실측과 충돌하면 `open-issues.md`에 Issue를 만든다.
+6. 신규 항목의 `tracking_origin`에 추가 날짜와 출처를 기록한다.
+7. 관련 Lab이 있으면 **근거가 아니라 관련 문서**로 연결한다.
+8. 의미가 바뀌는 수정은 `CHANGELOG.md`에 기록한다.
+
+### Register 항목 최소 기록 단위
+
+새 Register를 추가할 때 최소 다음을 확인한다.
+
+- Module과 현재 Register Block Symbol
+- Register 정식 이름, Offset/주소, Width
+- Access Type과 Reset Value
+- Field bit 위치와 Encoding
+- Raw Value Decode
+- 설정 순서와 Enable/Clock 의존성
+- 잘못 설정했을 때의 증상
+- Debugger 확인 방법
+- RM/Data Sheet/Errata/RTD Header 근거
+- 미검증 항목과 관련 Issue
+
+### 자료 적용 원칙
+
+Register 구조·Field·Access는 최신 Reference Manual, 전기적 한계는 최신 Data Sheet, Silicon 예외는 실제 Mask Set Errata, 현재 Symbol/API는 사용 중인 RTD Header를 기준으로 판단한다. Cookbook과 기존 학습 코드는 예제와 관찰 근거로 사용하며, 공식 정의와 충돌할 경우 자동으로 우선하지 않는다.
+
+### 하지 않는 것
+
+- Raw hex만 기록하고 Field 의미를 생략하지 않는다.
+- `W1C`, `RO`, `WORZ` 같은 Access Type을 일반 변수처럼 취급하지 않는다.
+- Reserved bit를 근거 없이 변경하지 않는다.
+- RTD Header 원문을 확인하지 못한 typedef/base macro를 추측하지 않는다.
+- 특정 프로젝트의 Vector/Startup 관찰값을 S32K144 전체 규칙으로 일반화하지 않는다.
+
+## Coverage와 Verification은 다르다
+
+`Detailed`는 **설명이 자세하다**는 뜻이지 검증이 끝났다는 뜻이 아니다.
+
+```text
+Coverage     → 설명의 깊이
+Verification → 공식 문서/Header/Runtime/실측으로 확인한 정도
+```
+
+공식 문서 본문을 직접 대조하지 못한 항목은 자세히 설명되어 있어도 `document_checked: false`를 유지한다.
+
+## 공개 저장소 원칙
+
+- NXP 공식 PDF 원본을 저장소에 복사하지 않는다.
+- 로컬 절대경로를 기록하지 않는다.
+- 구 Cookbook/Draft RM 내용은 현재 기준 문서와 구분한다.
+- 현재 프로젝트에서 관찰된 Vector 주소나 Startup 구현을 S32K144 전체의 필수 구조로 일반화하지 않는다.
+- 미검증값은 `추가 확인 필요`, `OPEN`, `project-observed` 등으로 표시한다.

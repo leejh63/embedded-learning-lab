@@ -19,3 +19,4 @@
 
 - [S32K144 GPIO Document Index](s32k144-gpio-document-index.md)
 - [Clock and LPIT Document Index](s32k144-clock-lpit-document-index.md)
+- [S32K144 Register Document Index](s32k144-register-document-index.md)

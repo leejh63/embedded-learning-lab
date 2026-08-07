@@ -1,0 +1,133 @@
+---
+title: S32K144 Register Reference Change Log
+document_type: reference
+status: draft
+target_mcu:
+  - S32K144
+board: S32K144EVB-Q100
+environment:
+  ide: S32 Design Studio 3.6.6
+  rtd: S32K1_S32M24x RTD AUTOSAR R21-11 3.0.0 QLP06
+scope: mixed
+verification:
+  document_checked: false
+  code_tested: false
+  register_checked: false
+  hardware_tested: false
+  measured: false
+  fault_tested: false
+last_verified: 2026-08-07
+---
+# S32K144 Register Reference Change Log
+
+Git commit history가 파일 변경의 정본이며, 이 문서는 **의미가 바뀌는 기술적 변경**만 요약한다. ZIP 배포용 SHA Manifest는 GitHub Living Reference에 이관하지 않는다.
+
+### Version policy
+
+이 문서는 한 번 만들고 끝나는 문서가 아니라 **학습과 검증이 누적될수록 증가하는 Living Document**다.
+
+버전 규칙:
+
+```text
+v1.0  기존 Dictionary를 GitHub Living Reference의 초기 기준선으로 이관
+v1.1  기존 Register 설명 보강 또는 오류 수정
+v1.x  ADC/UART/SPI/CAN 등 새 Peripheral 추가
+v2.0  문서 구조 자체의 큰 변경 또는 S32K344 비교 체계 통합
+```
+
+기존 내용을 덮어쓰면서 근거를 잃지 않는다. 의미가 바뀐 항목은 `open-issues.md`와 이 Change Log에 변경 이유를 남긴다.
+
+---
+
+### v1.0 — 2026-08-07
+
+초기 기준선을 작성했다.
+
+포함 범위:
+
+- Register와 memory-mapped I/O의 기본 개념
+- RTD `IP_` peripheral symbol의 의미
+- `->`, pointer, base address, offset
+- hexadecimal/binary literal, `u`, `UL`
+- bit, field, mask, shift, encoding
+- RW/RO/WO/WORZ
+- W1C 및 W0C/W1S/W0S/W1T/W0T 일반 semantic
+- Read-Modify-Write와 command register 주의사항
+- `volatile`, reserved, reset value
+- GPIO / PORT / PCC
+- WDOG
+- SCG / SOSC / SPLL / RUN clock
+- LPIT
+- NVIC / SCB / VTOR / Vector Table
+- startup assembly symbol과 SIM_CHIPCTL
+- 초기 기준선에 포함된 raw value decode catalog
+- Register master index
+
+#### v1.0에서 발견한 중요 이슈
+
+`SOSCCFG=0x24`의 `RANGE=2` 설정은 Cookbook과 현재 기준선 코드에 존재한다. 최신 Data Sheet Rev.15에서는 8 MHz가 RANGE 경계에 걸리고, Rev.13의 SPLL guideline은 high-range 사용을 지시하는 내용이 있어 `0x34`가 correction candidate다.
+
+따라서 `0x24`를 오류로 단정하거나 자동 수정하지 않고 `OPEN-001`로 남겼다.
+
+---
+
+### Phase 4 독립 검수 반영
+
+- 기존 Dictionary 항목의 추적 시작점을 과거 과제/실습 번호가 아닌 `baseline-import`로 통일했다.
+- `register-index.md` 상태값을 고정 enum으로 정리했다.
+- LPIT 최신 Revision access semantic 재검증을 `OPEN-005`로 분리했다.
+- README에 Register 최소 기록 단위와 자료 적용 원칙을 복원했다.
+- Dictionary는 Lab과 연결될 수 있지만 Lab 순서에 종속되지 않는다는 원칙을 명시했다.
+
+### 앞으로 항목을 추가할 때
+
+새로운 Register가 처음 등장하면 다음 세 파일은 반드시 같이 갱신한다.
+
+```text
+해당 Peripheral Register Reference
+raw-value-catalog.md                  (raw value가 있으면)
+register-index.md                     (항상)
+```
+
+새로운 일반 개념이 등장하면:
+
+```text
+register-access-fundamentals.md 또는 glossary.md
+```
+
+문서/버전 충돌이 생기면:
+
+```text
+open-issues.md
+```
+
+에 추가한다.
+
+---
+
+### S32K344 확장 원칙
+
+이 문서의 일반 개념은 S32K344에도 재사용할 수 있다.
+
+재사용 가능한 부분 예:
+
+- memory-mapped I/O
+- register / field / mask / encoding
+- RW/RO/W1C 등 access semantic
+- RMW 위험
+- `volatile`
+- interrupt / vector / priority 기본 구조
+- clock source / divider / mux / gate 개념
+
+그러나 다음은 **S32K144 값을 S32K344에 복사해서는 안 된다.**
+
+- Peripheral base address
+- Register layout와 bit position
+- IRQ number
+- Clock tree와 divider encoding
+- Pin MUX
+- Reset value
+- Electrical limits
+- RTD Header symbol
+
+따라서 S32K344 실습에 들어갈 때는 같은 문서 양식을 사용하되 `S32K344 device-specific` 항목을 별도 확인하여 비교표로 추가한다.

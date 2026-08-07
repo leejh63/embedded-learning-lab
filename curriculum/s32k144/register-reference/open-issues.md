@@ -1,0 +1,175 @@
+---
+title: S32K144 Register Reference Open Issues
+document_type: reference
+status: draft
+target_mcu:
+  - S32K144
+board: S32K144EVB-Q100
+environment:
+  ide: S32 Design Studio 3.6.6
+  rtd: S32K1_S32M24x RTD AUTOSAR R21-11 3.0.0 QLP06
+scope: mixed
+verification:
+  document_checked: false
+  code_tested: false
+  register_checked: false
+  hardware_tested: false
+  measured: false
+  fault_tested: false
+last_verified: 2026-08-07
+---
+# S32K144 Register Reference Open Issues
+
+Reference를 확정값으로 만들기 전에 해결해야 할 충돌, 현재 프로젝트 전용 관찰과 이미 확인된 교정사항을 추적한다.
+
+## 상태 정의
+
+| 상태 | 의미 |
+|---|---|
+| `OPEN` | 추가 자료 확인 전에는 결론 금지 |
+| `CORRECTION` | 기존 설명에서 표현 또는 기술 교정이 확인됨 |
+| `PROJECT` | 특정 build/startup/linker에서만 관찰된 사실 |
+| `CLOSED` | 근거가 확보되어 결론이 정리됨 |
+
+## OPEN-001 — `SOSCCFG[RANGE]` at 8 MHz with SPLL
+
+**현재 코드/Cookbook**
+
+```c
+IP_SCG->SOSCCFG = 0x00000024u;
+```
+
+```text
+RANGE=2, HGO=0, EREFS=1
+```
+
+**충돌/경계**
+
+- Cookbook은 8 MHz EVB에서 `RANGE=2`를 사용한다.
+- Data Sheet Rev.15의 oscillator range 표에서는 8 MHz가 `RANGE=2`의 상한과 `RANGE=3`의 하한에 걸린다.
+- Rev.13의 SPLL 관련 guideline에는 high-range 사용을 지시하는 내용이 있어 `0x34`가 correction candidate가 된다.
+
+**현재 판정**
+
+```text
+0x24 = 현재 사용값
+0x34 = correction candidate
+결론 = OPEN
+```
+
+**종료 조건**
+
+1. Rev.14.2 RM 해당 절 직접 확인
+2. 현재 RTD Clock Configurator/Header의 RANGE 설정 확인
+3. 실제 MCU Mask Set 확인
+4. 해당 Mask Set Errata 확인
+5. 필요 시 관련 Clock 코드와 Concept/Lab 문서 동시 수정
+
+## OPEN-002 — Current RTD Register Header exact definitions
+
+현재 프로젝트에서 다음 symbol을 사용하지만 exact macro/typedef/base expansion은 입력 자료에 포함되어 있지 않다.
+
+```text
+IP_SCG
+IP_PCC
+IP_PORTC / IP_PORTD
+IP_PTC / IP_PTD
+IP_LPIT0
+IP_WDOG
+__NVIC_PRIO_BITS
+현재 project-bundled CMSIS/device header version
+```
+
+현재 설치된 RTD/CMSIS Header 원문을 확보해 Base Address, Type, Field Macro, Access Qualifier와 priority-bit 정의를 대조한다. 최신 Arm CMSIS 문서는 Core architecture 교차검증 근거로 사용하되, 그것을 현재 프로젝트에 포함된 Header 버전과 동일하다고 가정하지 않는다.
+
+## OPEN-003 — Actual MCU Mask Set
+
+Errata 선택을 위해 실제 S32K144 Silicon Mask Set 확인이 필요하다.
+
+확인 후보:
+
+- MCU package top marking
+- SIM/SDID revision 관련 field
+- Debugger device information
+
+확인 전에는 특정 Mask Set Errata를 현재 보드에 적용된 사실로 쓰지 않는다.
+
+## OPEN-004 — `SIM_CHIPCTL` and startup retention sequence
+
+현재 Dictionary 원본은 `startup_cm4.s` 분석을 바탕으로 다음을 기록한다.
+
+```text
+CHIPCTL  = 0x40048004
+DISRAMRE = 0x00300000
+SRAML_RETEN / SRAMU_RETEN
+```
+
+그러나 전체 startup source와 현재 RTD Header가 기준 자료 세트에 포함되지 않았다. 실제 `ORR/BIC/STR` sequence, field encoding과 적용 시점을 원본 source + RM에서 재확인해야 한다.
+
+## OPEN-005 — LPIT current-Revision access semantics
+
+현재 Reference는 기존 RM/Cookbook을 바탕으로 다음을 설명한다.
+
+- `MCR[M_CEN]=1` 후 peripheral clock 동기화 대기
+- `MSR[TIF]`의 W1C clear semantic
+- ISR에서 flag clear 이후 read-after-write를 사용하는 예
+
+이 항목들은 학습상 유효한 기준선이지만 최신 Rev.14.2 RM에서 **Access Type, 적용 조건, 필요한 동기화 조건을 다시 직접 대조**해야 한다. 확인 전에는 기존 설명을 삭제하지 않되 최종 검증 완료로 표시하지 않는다.
+
+종료 조건:
+
+1. Rev.14.2 LPIT initialization/access section 직접 확인
+2. 현재 RTD Header의 `MSR`, `MCR` access qualifier/field macro 확인
+3. 필요 시 LPIT Register Reference와 관련 Lab/Debugging 문서 동시 수정
+
+## PROJECT-001 — RAM Vector Table and runtime IRQ48 installation
+
+현재 LPIT IRQ 예제 프로젝트에서 관찰/분석된 구조:
+
+```text
+startup → RAM vector table 구성
+VTOR → RAM vector base
+Vector[64] → 초기 undefined_handler 관찰
+runtime → LPIT0_Ch0_IRQHandler 설치
+```
+
+이것은 S32K144 하드웨어가 강제하는 유일한 방법이 아니다. 다른 project는 static vector, weak override, RTD IntCtrl 또는 RTOS vector management를 사용할 수 있다.
+
+`VTOR value = 0x1FFF8800`과 같은 값도 architecture constant가 아니라 build 관찰값으로만 기록한다.
+
+## CORRECTION-001 — DSB/ISB after vector entry write
+
+기존 설명은 RAM Vector Table 수정 뒤 `DSB/ISB`를 Cortex-M4의 필수 절차처럼 읽힐 수 있었다.
+
+교정:
+
+- DSB/ISB의 일반 barrier 의미는 유지한다.
+- Arm CMSIS Cortex-M4 `NVIC_SetVector()`는 vector entry write 뒤 barrier를 필수 architectural sequence로 넣지 않는다.
+- 해당 IRQ 예제 코드의 DSB/ISB는 보수적 project synchronization 조치로 기록한다.
+
+## CORRECTION-002 — Manual `handler_address | 1UL`
+
+Cortex-M exception vector는 올바른 Thumb-state handler address를 필요로 하지만, 정상적인 함수 포인터/ABI와 CMSIS API에서는 toolchain/API가 적절한 address 표현을 제공한다.
+
+해당 IRQ 예제의 `| 1UL`은 defensive implementation으로 남길 수 있으나 universal rule로 가르치지 않는다.
+
+## CLOSED-001 — SPLLCFG MULT decode
+
+```text
+MULT raw 24 → actual multiply factor = 24 + 16 = 40
+```
+
+Cookbook 일부 주석의 `4+24=40` 형태는 계산 설명 오기로 취급한다.
+
+## CLOSED-002 — DIVSLOW and Flash clock calculation
+
+현재 설정을 기준으로:
+
+```text
+SPLL 160 MHz
+DIVCORE /2 → 80 MHz
+DIVSLOW raw 2 → /3
+FLASH ≈ 26.67 MHz
+```
+
+특정 Cookbook 주석의 20 MHz 설명을 현재 raw RCCR 설정의 계산값으로 사용하지 않는다.
