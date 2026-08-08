@@ -5,3 +5,9 @@
 
 단순히 해결 방법만 기록하지 않고 재현 조건, 확인 순서, 실제 원인 및 재발
 방지 기준을 함께 작성합니다.
+
+## 기록 목록
+
+### S32K144
+
+- [LPIT Interrupt Vector Table Debugging](s32k144/lpit-interrupt-vector-table.md)
