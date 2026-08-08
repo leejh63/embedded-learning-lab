@@ -16,7 +16,7 @@ verification:
   hardware_tested: false
   measured: false
   fault_tested: false
-last_verified: 2026-08-07
+last_verified: 2026-08-08
 ---
 # S32K144 Register Master Index
 
@@ -86,6 +86,24 @@ Issue 칸에는 `OPEN-*`, `PROJECT-*`, `CORRECTION-*` ID만 기록한다. 단순
 | `TCTRL` | Detailed | partial | pending | code-used | device | baseline-import | - |
 | `SETTEN/CLRTEN` | Partial | pending | pending | not-used | device | baseline-import | - |
 
+## eDMA / DMAMUX
+
+| Item | Coverage | Document | Header | Runtime | Scope | Tracking origin | Issue |
+|---|---|---|---|---|---|---|---|
+| eDMA `CDNE/SSRT/CERR/CINT` command semantics | Detailed | pending | pending | supplied | device | 2026-08-08 / Day 4 eDMA source | `OPEN-006` |
+| eDMA `ES/ERQ/INT/ERR/HRS` | Partial | pending | pending | supplied | device | 2026-08-08 / Day 4 eDMA source | `OPEN-006` |
+| TCD `SADDR/SOFF` | Detailed | pending | pending | supplied | device | 2026-08-08 / Day 4 eDMA source | `OPEN-006` |
+| TCD `ATTR.SMOD/SSIZE/DMOD/DSIZE` | Detailed | pending | pending | supplied | device | 2026-08-08 / Day 4 eDMA source | `OPEN-006` |
+| TCD `NBYTES` | Detailed | pending | pending | supplied | device | 2026-08-08 / Day 4 eDMA source | `OPEN-006` |
+| TCD `SLAST` | Detailed | pending | pending | supplied | device | 2026-08-08 / Day 4 eDMA source | `OPEN-006` |
+| TCD `DADDR/DOFF` | Detailed | pending | pending | supplied | device | 2026-08-08 / Day 4 eDMA source | `OPEN-006` |
+| TCD `CITER/BITER/ELINK` | Detailed | pending | pending | supplied | device | 2026-08-08 / Day 4 eDMA source | `OPEN-006` |
+| TCD `DLASTSGA` | Detailed | pending | pending | supplied | device | 2026-08-08 / Day 4 eDMA source | `OPEN-006` |
+| TCD `CSR.START/ACTIVE/DONE` | Detailed | pending | pending | supplied | device | 2026-08-08 / Day 4 eDMA source | `OPEN-006` |
+| TCD `CSR.DREQ/INTMAJOR/INTHALF` | Detailed | pending | pending | supplied | device | 2026-08-08 / Day 4 eDMA source | `OPEN-006` |
+| TCD `CSR.ESG/MAJORELINK/BWC` | Detailed | pending | pending | supplied | device | 2026-08-08 / Day 4 eDMA source | `OPEN-006` |
+| DMAMUX `CHCFG.SOURCE/TRIG/ENBL` | Detailed | pending | pending | supplied | device | 2026-08-08 / Day 4 eDMA source | `OPEN-006` |
+
 ## NVIC / SCB / Vector
 
 | Item | Coverage | Document | Header | Runtime | Scope | Tracking origin | Issue |
@@ -123,6 +141,9 @@ Issue 칸에는 `OPEN-*`, `PROJECT-*`, `CORRECTION-*` ID만 기록한다. 단순
 | Interface vs Functional Clock | Detailed | mixed | [Fundamentals](register-access-fundamentals.md) |
 | IRQ/Pending/Active/Priority | Detailed | mixed | [NVIC/SCB](nvic-scb-vector-table.md) |
 | Vector/VTOR | Detailed | mixed | [NVIC/SCB](nvic-scb-vector-table.md) |
+| eDMA/TCD/Minor/Major Loop | Detailed | device | [eDMA/DMAMUX](edma-dmamux-registers.md), [Glossary](glossary.md) |
+| Address Modulo/Scatter-Gather/Channel Linking/BWC | Detailed | mixed | [eDMA/DMAMUX](edma-dmamux-registers.md), [Glossary](glossary.md) |
+| DMAMUX Request Routing | Detailed | device | [eDMA/DMAMUX](edma-dmamux-registers.md) |
 
 ## 향후 추가 대상
 
@@ -134,7 +155,6 @@ LPUART
 LPSPI
 FlexCAN
 FTM/PWM
-DMA/DMAMUX
 LPTMR
 RTC
 Flash/FTFC
@@ -142,3 +162,19 @@ RCM/Reset
 ```
 
 사용하지 않은 Peripheral을 미리 수백 개 나열하지 않는다. 신규 항목은 **Reference에 처음 추가된 날짜/출처와 검증 근거**를 함께 기록한다. 관련 Lab이 있으면 별도 링크로 연결하지만 Lab 순서를 Reference의 버전 체계로 사용하지 않는다.
+
+## Related Evidence Index
+
+기존 baseline 항목의 `Tracking origin`은 변경하지 않고 새 실습/디버깅 자료를 **관련 증거**로 연결한다.
+
+| Item | Related evidence |
+|---|---|
+| `LPIT.MSR` | [LPIT Interrupt Lab](../../../labs/s32k144/lpit-interrupt.md), [Example](../../../examples/s32k144/lpit-interrupt/) |
+| `LPIT.MIER` | [LPIT Interrupt Lab](../../../labs/s32k144/lpit-interrupt.md) |
+| `LPIT.TVAL/CVAL/TCTRL` | [LPIT Interrupt Lab](../../../labs/s32k144/lpit-interrupt.md) |
+| `NVIC.ISER/ICPR/IPR` | [Interrupt Concept](../interrupts/interrupt-routing-nvic-and-vector-table.md), [LPIT Interrupt Lab](../../../labs/s32k144/lpit-interrupt.md) |
+| `IRQ48 → Vector[64]` | [Interrupt Concept](../interrupts/interrupt-routing-nvic-and-vector-table.md) |
+| `SCB.VTOR` | [Interrupt Concept](../interrupts/interrupt-routing-nvic-and-vector-table.md), [Vector Debugging](../../../debugging/s32k144/lpit-interrupt-vector-table.md) |
+| Project RAM Vector install | [Vector Debugging](../../../debugging/s32k144/lpit-interrupt-vector-table.md), `PROJECT-001` |
+| eDMA command/TCD/DMAMUX baseline | [eDMA Architecture](../edma/edma-architecture-tcd-and-transfer-flow.md), [Addressing/SG/BWC](../edma/edma-addressing-modulo-scatter-gather-and-bwc.md), [DMAMUX Concept](../edma/dmamux-and-peripheral-dma-requests.md), [eDMA Source Index](../../../references/s32k144-edma-document-index.md) |
+| eDMA current RM/Header verification | [eDMA / DMAMUX Registers](edma-dmamux-registers.md), `OPEN-006` |

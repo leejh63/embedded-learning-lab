@@ -16,7 +16,7 @@ verification:
   hardware_tested: false
   measured: false
   fault_tested: false
-last_verified: 2026-08-07
+last_verified: 2026-08-08
 ---
 # Embedded Register and MCU Glossary
 
@@ -100,6 +100,14 @@ SPLLCFG[MULT] = bits20:16
 
 ---
 
+### Bus Master
+
+Bus transaction을 스스로 시작할 수 있는 Hardware 주체.
+
+S32K144 학습에서는 Cortex-M4F CPU와 eDMA를 서로 다른 Bus Master 관점으로 구분한다.
+
+---
+
 ### Bus Transfer Error
 
 CPU/DMA가 유효하지 않거나 접근 조건을 만족하지 않은 Peripheral address/register를 접근했을 때 bus transaction이 error로 종료되는 현상.
@@ -127,6 +135,14 @@ Edge 발생
 ### Chain / Chaining
 
 Timer Channel을 연결하여 이전 Channel event를 다음 Channel의 count source로 사용하는 구조.
+
+---
+
+### Channel Linking
+
+DMA Channel의 Minor 또는 Major 완료 조건을 이용해 다른 DMA Channel의 service를 연결하는 기능.
+
+같은 Channel의 TCD를 교체하는 Scatter-Gather와 구분한다.
 
 ---
 
@@ -187,6 +203,22 @@ Software가 Hardware 동작을 설정하는 Register.
 ```
 
 Prescaler도 divider의 한 종류로 볼 수 있다.
+
+---
+
+### DMA / eDMA
+
+CPU가 데이터 하나하나를 직접 load/store하지 않아도 Hardware가 memory/peripheral 사이의 Bus transfer를 수행할 수 있게 하는 기능.
+
+eDMA는 NXP MCU에서 사용하는 enhanced DMA controller 명칭이다.
+
+---
+
+### DMAMUX
+
+Peripheral DMA Request Source를 특정 eDMA Channel input으로 route하는 Multiplexer.
+
+데이터 자체를 이동하는 Hardware는 eDMA다.
 
 ---
 
@@ -288,6 +320,12 @@ Interrupt가 선택되었을 때 CPU가 실행하는 Handler code.
 
 ---
 
+### Major Loop
+
+TCD의 iteration count에 따라 여러 Minor Loop가 반복되어 하나의 DMA 작업 단위를 이루는 구조.
+
+---
+
 ### Mask Set
 
 같은 MCU Part Number 안에서도 Silicon Revision을 구분하는 식별 정보.
@@ -305,6 +343,14 @@ MCU의 Flash, SRAM, Peripheral, Core Register 등이 어느 주소에 배치되�
 ### Memory-Mapped I/O
 
 Peripheral Register를 CPU memory address space에 배치하여 load/store 명령으로 접근하는 방식.
+
+---
+
+### Minor Loop
+
+DMA Service Request 한 번에 `NBYTES`만큼 처리하는 Hardware transfer 단위.
+
+CPU의 C `for` loop가 아니다.
 
 ---
 
@@ -445,7 +491,7 @@ NXP Register map에서 사용되는 표현.
 
 Write command를 보내고 read하면 0으로 보이는 유형.
 
-GPIO PSOR/PCOR/PTOR, LPIT CLRTEN 등의 이해에 중요하다.
+GPIO PSOR/PCOR/PTOR, LPIT CLRTEN, eDMA command register 이해에 중요하다.
 
 ---
 
@@ -533,11 +579,27 @@ Debugger auto-read가 상태를 바꿀 수 있어 주의한다.
 
 ---
 
+### Scatter-Gather
+
+현재 DMA Channel의 Major Loop 완료 뒤 SRAM에 준비된 다음 TCD를 가져와 **같은 Channel의 작업 descriptor를 교체**하는 기능.
+
+다른 Channel을 시작하는 Channel Linking과 구분한다.
+
+---
+
 ### Self-Clearing Bit
 
 Software가 1을 써 command를 시작한 뒤 Hardware가 자동으로 0으로 되돌리는 bit.
 
 Reset/Start command에서 흔하다.
+
+---
+
+### Service Request
+
+DMA Channel이 한 번의 Minor Loop를 수행하도록 만드는 실행 요청.
+
+Software command 또는 Peripheral Hardware Request가 원인이 될 수 있다.
 
 ---
 
@@ -547,17 +609,15 @@ Event가 잠깐 사라져도 Software가 clear할 때까지 1로 남는 Flag.
 
 ---
 
-### Write-Once
-
-Reset 후 한 번만 변경 가능한 field.
-
-WDOG safety configuration처럼 우발적 재설정을 방지할 때 사용한다.
-
----
-
 ### Status Register
 
 Hardware의 현재 상태를 Software에 제공.
+
+---
+
+### TCD — Transfer Control Descriptor
+
+DMA Channel의 Source/Destination address, offset, transfer size, byte count, iteration count와 control/status를 묶은 작업 descriptor.
 
 ---
 
@@ -642,6 +702,30 @@ Weak default handler와 application strong handler가 같은 symbol 이름으로
 CPU가 Store 명령을 수행할 때 Peripheral이 완전히 완료될 때까지 항상 pipeline 전체를 멈추지 않고 write를 buffering할 수 있는 구조.
 
 ISR exit 직전 Flag clear 등에 read-after-write가 필요한 이유 중 하나다.
+
+---
+
+### Write-Once
+
+Reset 후 한 번만 변경 가능한 field.
+
+WDOG safety configuration처럼 우발적 재설정을 방지할 때 사용한다.
+
+---
+
+### Address Modulo
+
+DMA Address Generator가 power-of-two 크기의 주소 영역 안에서 Source 또는 Destination address를 자동 wrap하도록 지원하는 addressing 기능.
+
+Queue의 head/tail/full/empty 정책까지 관리하는 기능은 아니다.
+
+---
+
+### Bandwidth Control (BWC)
+
+eDMA가 Bus transaction 사이에 intentional stall을 넣어 Bus request pressure를 조절하는 기능.
+
+정확한 stall cycle Encoding은 해당 MCU Reference Manual에서 확인한다.
 
 ---
 

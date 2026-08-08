@@ -16,7 +16,7 @@ verification:
   hardware_tested: false
   measured: false
   fault_tested: false
-last_verified: 2026-08-07
+last_verified: 2026-08-08
 ---
 # S32K144 Register Reference Change Log
 
@@ -68,6 +68,37 @@ v2.0  문서 구조 자체의 큰 변경 또는 S32K344 비교 체계 통합
 `SOSCCFG=0x24`의 `RANGE=2` 설정은 Cookbook과 현재 기준선 코드에 존재한다. 최신 Data Sheet Rev.15에서는 8 MHz가 RANGE 경계에 걸리고, Rev.13의 SPLL guideline은 high-range 사용을 지시하는 내용이 있어 `0x34`가 correction candidate다.
 
 따라서 `0x24`를 오류로 단정하거나 자동 수정하지 않고 `OPEN-001`로 남겼다.
+
+---
+
+### v1.1 — 2026-08-08
+
+Day 4 eDMA 학습 자료에서 처음 등장한 eDMA/DMAMUX 범위를 Living Reference에 추가했다.
+
+추가:
+
+- `edma-dmamux-registers.md`
+- eDMA Controller command/status 항목
+- Channel TCD `SADDR`~`BITER`
+- `START/ACTIVE/DONE`
+- `CITER/BITER`
+- `SMOD/DMOD`
+- `DLASTSGA`와 Scatter-Gather
+- `BWC`
+- DMAMUX `SOURCE/TRIG/ENBL`
+- eDMA 관련 Raw Value Decode
+- eDMA/DMAMUX Glossary
+- `OPEN-006`
+
+추적 시작점:
+
+```text
+2026-08-08 / Day 4 eDMA source
+```
+
+기존 Dictionary 항목과 달리 `baseline-import`로 소급하지 않는다.
+
+현재 Day 4 문서에 기록된 문자열 전송 및 `uint8_t[16]` 배열 복사 성공은 `Runtime=supplied`로 보존했다. 최신 S32K1xx RM Rev.14.2, 실제 RTD Header, GitHub 후보본 Target 재실행을 아직 수행하지 않았으므로 Document/Header/Runtime을 `verified/observed`로 과승격하지 않았다.
 
 ---
 
@@ -131,3 +162,12 @@ open-issues.md
 - RTD Header symbol
 
 따라서 S32K344 실습에 들어갈 때는 같은 문서 양식을 사용하되 `S32K344 device-specific` 항목을 별도 확인하여 비교표로 추가한다.
+
+### LPIT Interrupt 자료 연계 — 2026-08-07
+
+- Interrupt 일반 개념을 `curriculum/s32k144/interrupts/`로 분리했다.
+- LPIT IRQ 실습, 예제 코드, Vector Table Debugging, Interrupt Reference Index를 별도 문서로 구성했다.
+- 기존 Register 항목의 `Tracking origin=baseline-import`는 변경하지 않았다.
+- Day/과제 번호를 Register Reference 버전 체계로 사용하지 않는다.
+- `PROJECT-001`, `OPEN-005`, `CORRECTION-001/002`를 관련 문서에 연결했다.
+- Cookbook의 40 MHz LPIT 설명과 Interrupt example `TVAL=80,000,000`의 불일치를 `SOURCE-CONFLICT-001`로 Reference Index에 기록했다.
