@@ -16,7 +16,7 @@ verification:
   hardware_tested: false
   measured: false
   fault_tested: false
-last_verified: 2026-08-07
+last_verified: 2026-08-08
 ---
 # S32K144 Register Reference Open Issues
 
@@ -76,6 +76,8 @@ IP_PORTC / IP_PORTD
 IP_PTC / IP_PTD
 IP_LPIT0
 IP_WDOG
+IP_DMA / IP_DMA_0 / DMA
+현재 DMAMUX peripheral instance symbol
 __NVIC_PRIO_BITS
 현재 project-bundled CMSIS/device header version
 ```
@@ -121,6 +123,65 @@ SRAML_RETEN / SRAMU_RETEN
 1. Rev.14.2 LPIT initialization/access section 직접 확인
 2. 현재 RTD Header의 `MSR`, `MCR` access qualifier/field macro 확인
 3. 필요 시 [LPIT Register Reference](lpit-registers.md), [LPIT Interrupt Lab](../../../labs/s32k144/lpit-interrupt.md), [Vector Debugging](../../../debugging/s32k144/lpit-interrupt-vector-table.md) 동시 수정
+
+## OPEN-006 — eDMA / DMAMUX current-Revision and RTD verification
+
+2026-08-08 Day 4 eDMA 자료에서 eDMA/DMAMUX Register와 Field를 처음 Living Reference에 등록했다.
+
+현재 입력 자료는 다음을 기준으로 작성되어 있다.
+
+```text
+S32K1xx Series Cookbook AN5413 Rev.5
+S32K144 Reference Manual Rev.1 Draft H, 2016-02
+현재 프로젝트 RTD macro를 사용한 source code
+```
+
+그러나 Register Reference의 현재 정책은 S32K1xx RM Rev.14.2와 실제 설치 RTD Header 직접 대조를 요구한다.
+
+따라서 다음 항목은 현재 `pending`이다.
+
+```text
+eDMA Channel 수와 TCD 32-byte 구조
+TCD memory spacing / offset
+Command Register WORZ와 field layout
+SSRT/CDNE/CERR/CINT exact semantic
+SADDR/SOFF/ATTR/NBYTES/SLAST
+DADDR/DOFF/CITER/DLASTSGA/CSR/BITER
+SMOD/DMOD Encoding와 alignment
+CITER reload timing
+START/ACTIVE/DONE access/status semantic
+Scatter-Gather next TCD alignment/error
+BWC exact Encoding와 적용 예외
+ES Error field와 assertion condition
+DMAMUX CHCFG SOURCE/TRIG/ENBL layout
+Periodic Trigger 지원 Channel
+실제 Peripheral Request Source mapping
+```
+
+현재 RTD Header 확인 대상:
+
+```text
+IP_DMA / IP_DMA_0 / DMA 중 실제 instance symbol
+DMAMUX instance symbol
+DMA register typedef
+TCD struct/union layout
+DMA_TCD_* field macro
+DMAMUX field macro
+```
+
+Runtime 종료 조건:
+
+1. GitHub 후보 코드로 Cookbook 문자열 전송 재현
+2. `uint8_t[16]` 배열 복사 재현
+3. CITER 감소, START/ACTIVE/DONE, ES/ERR를 Debugger에서 기록
+4. 후속 Peripheral-trigger 실습에서 DMAMUX/ERQ 경로 확인
+
+현재 제공 자료의 "동작 확인 완료" 기록은 삭제하지 않고 `Runtime=supplied` evidence로 유지한다.
+
+관련 문서:
+
+- [eDMA / DMAMUX Register Reference](edma-dmamux-registers.md)
+- [eDMA Document Index](../../../references/s32k144-edma-document-index.md)
 
 ## PROJECT-001 — RAM Vector Table and runtime IRQ48 installation
 

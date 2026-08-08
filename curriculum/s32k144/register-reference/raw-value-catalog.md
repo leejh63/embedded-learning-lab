@@ -16,7 +16,7 @@ verification:
   hardware_tested: false
   measured: false
   fault_tested: false
-last_verified: 2026-08-07
+last_verified: 2026-08-08
 ---
 # S32K144 Raw Register Value Catalog
 
@@ -373,7 +373,76 @@ Register 주소가 아니라 mask constant다.
 
 ---
 
-## 22. Raw Value Decode 절차
+## 22. `0u` — eDMA에서 Register/Field마다 의미가 다름
+
+현재 Day 4 자료에서 같은 `0u`가 여러 의미로 사용된다.
+
+```text
+SSRT channel field = 0
+→ Channel 0 Software START
+
+CDNE channel field = 0
+→ Channel 0 DONE clear
+
+CERR channel field = 0
+→ Channel 0 Error clear
+
+ATTR.SSIZE = 0
+ATTR.DSIZE = 0
+→ 8-bit transfer
+
+ATTR.SMOD = 0
+ATTR.DMOD = 0
+→ Address Modulo disabled
+
+CITER/BITER.ELINK = 0
+→ Minor Loop Channel Linking disabled
+
+CSR.BWC = 0
+→ intentional eDMA stall 없음
+
+DMAMUX.TRIG = 0
+→ Normal routing mode (source-supplied)
+```
+
+특히 `SSRT=0`은 No Operation이 아니라 **Channel 0 command**다.
+
+정본: [eDMA / DMAMUX Register Reference](edma-dmamux-registers.md)
+
+---
+
+## 23. `11u`, `16u` — eDMA CITER/BITER iteration count
+
+```text
+11
+→ Cookbook "Hello World"의 문자 11회
+
+16
+→ uint8_t source[16] → destination[16]의 Minor Loop 16회
+```
+
+Major 완료 후 CITER가 BITER에서 reload될 수 있으므로 완료 시점 Debugger 값만 보고 감소하지 않았다고 판정하지 않는다.
+
+---
+
+## 24. `-11`, `-16` — eDMA final address adjustment
+
+```text
+SLAST = -11
+→ Cookbook Source가 11 byte 진행한 뒤 시작점 방향으로 adjustment
+
+SLAST = -16
+→ 배열 Source가 16 byte 진행한 뒤 adjustment
+
+DLASTSGA = -16, ESG=0
+→ 배열 Destination final adjustment
+```
+
+이 값은 Hardware가 자동 계산해 주는 값이 아니라 Software가 전송 설계에 맞춰 설정한 값이다.
+
+---
+
+## 25. Raw Value Decode 절차
 
 새로운 값이 나오면 다음 순서로 분석한다.
 

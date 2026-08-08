@@ -14,3 +14,4 @@
 - [GPIO Input and Output Polling](s32k144/gpio-input-output-polling.md)
 - [Clock and LPIT Polling RGB Mode](s32k144/clock-lpit-polling-rgb-mode.md)
 - [LPIT Interrupt](s32k144/lpit-interrupt.md)
+- [eDMA Software-Triggered Memory Copy](s32k144/edma-software-trigger-memory-copy.md)

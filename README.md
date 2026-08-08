@@ -90,6 +90,18 @@ S32K344는 S32K3 계열이므로 S32K144용 S32K1 RTD 설정과 API를 그대로
 - 디버깅: [LPIT Interrupt Vector Table Debugging](debugging/s32k144/lpit-interrupt-vector-table.md)
 - 자료: [S32K144 Interrupt Document Index](references/s32k144-interrupt-document-index.md)
 
+### eDMA
+
+- 구조: [eDMA Architecture, TCD and Transfer Flow](curriculum/s32k144/edma/edma-architecture-tcd-and-transfer-flow.md)
+- 주소/심화: [eDMA Addressing, Modulo, Scatter-Gather and BWC](curriculum/s32k144/edma/edma-addressing-modulo-scatter-gather-and-bwc.md)
+- Peripheral 연결: [DMAMUX and Peripheral DMA Requests](curriculum/s32k144/edma/dmamux-and-peripheral-dma-requests.md)
+- 실습: [eDMA Software-Triggered Memory Copy Lab](labs/s32k144/edma-software-trigger-memory-copy.md)
+- 코드: [eDMA Software-Triggered Memory Copy Example](examples/s32k144/edma-software-trigger-memory-copy/)
+- 레지스터: [eDMA / DMAMUX Register Reference](curriculum/s32k144/register-reference/edma-dmamux-registers.md)
+- 자료: [S32K144 eDMA Document Index](references/s32k144-edma-document-index.md)
+
+현재 eDMA 학습은 Software-triggered Memory-to-Memory를 중심으로 한다. Peripheral-triggered DMA, 실제 DMAMUX Request Source, DMA Interrupt, Scatter-Gather/BWC 실측은 후속 검증 범위다.
+
 ### S32K144 Register Reference
 
 실습과 독립적으로 누적 관리하는 Register/Field/Raw Value 기준선입니다.
