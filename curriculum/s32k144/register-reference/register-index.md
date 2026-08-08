@@ -176,5 +176,5 @@ RCM/Reset
 | `IRQ48 → Vector[64]` | [Interrupt Concept](../interrupts/interrupt-routing-nvic-and-vector-table.md) |
 | `SCB.VTOR` | [Interrupt Concept](../interrupts/interrupt-routing-nvic-and-vector-table.md), [Vector Debugging](../../../debugging/s32k144/lpit-interrupt-vector-table.md) |
 | Project RAM Vector install | [Vector Debugging](../../../debugging/s32k144/lpit-interrupt-vector-table.md), `PROJECT-001` |
-| eDMA command/TCD/DMAMUX baseline | [eDMA Architecture](../edma/edma-architecture-tcd-and-transfer-flow.md), [Addressing/SG/BWC](../edma/edma-addressing-modulo-scatter-gather-and-bwc.md), [DMAMUX Concept](../edma/dmamux-and-peripheral-dma-requests.md), [eDMA Source Index](../../../references/s32k144-edma-document-index.md) |
+| eDMA command/TCD/DMAMUX baseline | [eDMA Architecture](../edma/edma-architecture-tcd-and-transfer-flow.md), [Addressing/SG/BWC](../edma/edma-addressing-modulo-scatter-gather-and-bwc.md), [DMAMUX Concept](../edma/dmamux-and-peripheral-dma-requests.md), [Software-trigger Lab](../../../labs/s32k144/edma-software-trigger-memory-copy.md), [Example](../../../examples/s32k144/edma-software-trigger-memory-copy/), [eDMA Source Index](../../../references/s32k144-edma-document-index.md) |
 | eDMA current RM/Header verification | [eDMA / DMAMUX Registers](edma-dmamux-registers.md), `OPEN-006` |

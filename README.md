@@ -72,7 +72,7 @@ S32K344는 S32K3 계열이므로 S32K144용 S32K1 RTD 설정과 API를 그대로
 - 코드: [GPIO Polling and Rising Edge Toggle](examples/s32k144/gpio-polling-edge-toggle/)
 - 자료: [S32K144 GPIO Document Index](references/s32k144-gpio-document-index.md)
 
-### Clock와 LPIT
+### Clock와 LPIT Polling
 
 - Clock Source: [S32K144 Clock Sources and Oscillators](curriculum/s32k144/clock/clock-sources-and-oscillators.md)
 - Clock Tree: [S32K144 SPLL, Clock Tree and Clock Domains](curriculum/s32k144/clock/spll-clock-tree-and-clock-domains.md)
@@ -81,6 +81,26 @@ S32K344는 S32K3 계열이므로 S32K144용 S32K1 RTD 설정과 API를 그대로
 - 실습: [Clock and LPIT Polling RGB Mode](labs/s32k144/clock-lpit-polling-rgb-mode.md)
 - 코드: [Clock and LPIT Polling RGB Mode Example](examples/s32k144/clock-lpit-polling-rgb-mode/)
 - 자료: [S32K144 Clock and LPIT Document Index](references/s32k144-clock-lpit-document-index.md)
+
+### Interrupt와 LPIT IRQ
+
+- 개념: [Interrupt Routing, NVIC and Vector Table](curriculum/s32k144/interrupts/interrupt-routing-nvic-and-vector-table.md)
+- 실습: [LPIT Interrupt Lab](labs/s32k144/lpit-interrupt.md)
+- 코드: [LPIT Interrupt Example](examples/s32k144/lpit-interrupt/)
+- 디버깅: [LPIT Interrupt Vector Table Debugging](debugging/s32k144/lpit-interrupt-vector-table.md)
+- 자료: [S32K144 Interrupt Document Index](references/s32k144-interrupt-document-index.md)
+
+### eDMA
+
+- 구조: [eDMA Architecture, TCD and Transfer Flow](curriculum/s32k144/edma/edma-architecture-tcd-and-transfer-flow.md)
+- 주소/심화: [eDMA Addressing, Modulo, Scatter-Gather and BWC](curriculum/s32k144/edma/edma-addressing-modulo-scatter-gather-and-bwc.md)
+- Peripheral 연결: [DMAMUX and Peripheral DMA Requests](curriculum/s32k144/edma/dmamux-and-peripheral-dma-requests.md)
+- 실습: [eDMA Software-Triggered Memory Copy Lab](labs/s32k144/edma-software-trigger-memory-copy.md)
+- 코드: [eDMA Software-Triggered Memory Copy Example](examples/s32k144/edma-software-trigger-memory-copy/)
+- 레지스터: [eDMA / DMAMUX Register Reference](curriculum/s32k144/register-reference/edma-dmamux-registers.md)
+- 자료: [S32K144 eDMA Document Index](references/s32k144-edma-document-index.md)
+
+현재 eDMA 학습은 Software-triggered Memory-to-Memory를 중심으로 한다. Peripheral-triggered DMA, 실제 DMAMUX Request Source, DMA Interrupt, Scatter-Gather/BWC 실측은 후속 검증 범위다.
 
 ### S32K144 Register Reference
 

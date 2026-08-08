@@ -72,6 +72,8 @@ Debugging 문서     → 실제 실패 현상, 원인, 관찰값과 해결 과�
 - [eDMA Architecture, TCD and Transfer Flow](../edma/edma-architecture-tcd-and-transfer-flow.md)
 - [eDMA Addressing, Modulo, Scatter-Gather and BWC](../edma/edma-addressing-modulo-scatter-gather-and-bwc.md)
 - [DMAMUX and Peripheral DMA Requests](../edma/dmamux-and-peripheral-dma-requests.md)
+- [eDMA Software-Triggered Memory Copy Lab](../../../labs/s32k144/edma-software-trigger-memory-copy.md)
+- [eDMA Software-Triggered Memory Copy Example](../../../examples/s32k144/edma-software-trigger-memory-copy/)
 - [GPIO Input and Output Polling Lab](../../../labs/s32k144/gpio-input-output-polling.md)
 - [Clock and LPIT Polling RGB Mode Lab](../../../labs/s32k144/clock-lpit-polling-rgb-mode.md)
 - [공식 자료 인덱스](../../../references/s32k144-register-document-index.md)
