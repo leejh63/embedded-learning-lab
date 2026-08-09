@@ -25,6 +25,9 @@
   - [eDMA Architecture, TCD and Transfer Flow](s32k144/edma/edma-architecture-tcd-and-transfer-flow.md)
   - [eDMA Addressing, Modulo, Scatter-Gather and BWC](s32k144/edma/edma-addressing-modulo-scatter-gather-and-bwc.md)
   - [DMAMUX and Peripheral DMA Requests](s32k144/edma/dmamux-and-peripheral-dma-requests.md)
+- FTM
+  - [FTM Counter, Channel and PWM](s32k144/ftm/ftm-counter-channel-and-pwm.md)
+  - [FTM Input Capture, Output Compare and Events](s32k144/ftm/ftm-input-capture-output-compare-and-events.md)
 - Register Reference
   - [S32K144 Register Reference](s32k144/register-reference/README.md)
   - [Register Master Index](s32k144/register-reference/register-index.md)
