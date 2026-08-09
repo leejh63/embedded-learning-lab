@@ -16,7 +16,7 @@ verification:
   hardware_tested: false
   measured: false
   fault_tested: false
-last_verified: 2026-08-08
+last_verified: 2026-08-09
 ---
 # S32K144 Register Reference
 
@@ -55,6 +55,9 @@ Debugging 문서     → 실제 실패 현상, 원인, 관찰값과 해결 과�
 | [SCG Clock Registers](scg-clock-registers.md) | SOSC/SPLL/RCCR/CSR lookup |
 | [LPIT Registers](lpit-registers.md) | LPIT module/channel/status/interrupt lookup |
 | [eDMA / DMAMUX Registers](edma-dmamux-registers.md) | eDMA common/TCD/command/error와 DMAMUX lookup |
+| [FTM Core Registers](ftm-core-registers.md) | Counter, Channel, PWM core register lookup |
+| [FTM PWM / Synchronization / Output Registers](ftm-pwm-sync-output-registers.md) | Buffer, synchronization, complementary PWM, deadtime, output control lookup |
+| [FTM Fault / Filter / Configuration Registers](ftm-fault-filter-config-registers.md) | Fault, filter, quadrature, debug, global time base lookup |
 | [NVIC / SCB / Vector Table](nvic-scb-vector-table.md) | Cortex-M interrupt controller와 VTOR lookup |
 | [Startup / SIM / Assembly](startup-sim-and-assembly.md) | Startup에서 관찰된 symbol과 chip-specific 항목 |
 | [Raw Value Catalog](raw-value-catalog.md) | Raw hexadecimal value 빠른 역조회 |
@@ -72,6 +75,10 @@ Debugging 문서     → 실제 실패 현상, 원인, 관찰값과 해결 과�
 - [eDMA Architecture, TCD and Transfer Flow](../edma/edma-architecture-tcd-and-transfer-flow.md)
 - [eDMA Addressing, Modulo, Scatter-Gather and BWC](../edma/edma-addressing-modulo-scatter-gather-and-bwc.md)
 - [DMAMUX and Peripheral DMA Requests](../edma/dmamux-and-peripheral-dma-requests.md)
+- [FTM Counter, Channel and PWM](../ftm/ftm-counter-channel-and-pwm.md)
+- [FTM Input Capture, Output Compare and Events](../ftm/ftm-input-capture-output-compare-and-events.md)
+- [FTM PWM Button Brightness Control Lab](../../../labs/s32k144/ftm-pwm-button-brightness-control.md)
+- [FTM PWM Example](../../../examples/s32k144/ftm-pwm-button-brightness-control/)
 - [eDMA Software-Triggered Memory Copy Lab](../../../labs/s32k144/edma-software-trigger-memory-copy.md)
 - [eDMA Software-Triggered Memory Copy Example](../../../examples/s32k144/edma-software-trigger-memory-copy/)
 - [GPIO Input and Output Polling Lab](../../../labs/s32k144/gpio-input-output-polling.md)

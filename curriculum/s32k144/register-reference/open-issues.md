@@ -16,7 +16,7 @@ verification:
   hardware_tested: false
   measured: false
   fault_tested: false
-last_verified: 2026-08-08
+last_verified: 2026-08-09
 ---
 # S32K144 Register Reference Open Issues
 
@@ -182,6 +182,63 @@ Runtime 종료 조건:
 
 - [eDMA / DMAMUX Register Reference](edma-dmamux-registers.md)
 - [eDMA Document Index](../../../references/s32k144-edma-document-index.md)
+
+## OPEN-007 — FTM current-Revision, RTD mapping, and waveform verification
+
+2026-08-09 Day 5 FTM/PWM 자료에서 FTM Register 범위를 Living Reference에 처음 등록했다.
+
+현재 확보된 Runtime evidence:
+
+```text
+S32K144_FTM.h include → Build PASS
+IP_FTM0 → Build PASS
+FTM_MODE_WPDIS_MASK → Build PASS
+FTM_SC_PWMEN1_MASK → Build PASS
+FTM_SC_PS(...) / FTM_SC_CLKS(...) → Build PASS
+IP_FTM0 + 0x14 → C1SC access → Board functional PASS
+IP_FTM0 + 0x18 → C1V access → Board functional PASS
+PTD16 / FTM0_CH1 PWM brightness control → Board functional PASS
+```
+
+그러나 다음은 아직 확정하지 않는다.
+
+```text
+Rev.14.2 FTM chapter field-by-field comparison
+실제 MCU Mask Set과 해당 Errata
+PCC_FTM0_INDEX vs PCC_FLEXTMR0_INDEX 중 실제 선택 branch
+FTM_CSC_MSB_MASK / ELSB_MASK branch vs raw 0x28 fallback 중 실제 선택 branch
+현재 Header의 exact Channel struct/member 이름
+SC/CNT/MOD/C1SC/C1V/MODE Debugger snapshot
+PTD16 PWM actual frequency
+0/25/50/75/100% duty waveform
+rise/fall time
+Fault/Filter/Quadrature/Enhanced Synchronization runtime behavior
+```
+
+Source conflict도 별도로 유지한다.
+
+```text
+Cookbook의 CnSC=0x28 polarity comment와 RM EPWM encoding 차이
+2016 Draft H의 FTMEN=0 write 관련 경고와 후속 RM/Cookbook 동작 설명의 불일치
+Generic QDCTRL 설명을 FTM0 지원으로 일반화하면 안 되는 instance 차이
+```
+
+현재 판정:
+
+```text
+Core PWM code/build/board evidence = available
+Register readback / waveform measurement = pending
+Advanced FTM features = reference-only, runtime pending
+Current Revision closure = OPEN
+```
+
+관련 문서:
+
+- [FTM Core Registers](ftm-core-registers.md)
+- [FTM PWM / Synchronization / Output Registers](ftm-pwm-sync-output-registers.md)
+- [FTM Fault / Filter / Configuration Registers](ftm-fault-filter-config-registers.md)
+- [FTM PWM Lab](../../../labs/s32k144/ftm-pwm-button-brightness-control.md)
+- [FTM PWM Example](../../../examples/s32k144/ftm-pwm-button-brightness-control/)
 
 ## PROJECT-001 — RAM Vector Table and runtime IRQ48 installation
 

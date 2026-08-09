@@ -16,7 +16,7 @@ verification:
   hardware_tested: false
   measured: false
   fault_tested: false
-last_verified: 2026-08-08
+last_verified: 2026-08-09
 ---
 # S32K144 Register Reference Change Log
 
@@ -99,6 +99,53 @@ Day 4 eDMA 학습 자료에서 처음 등장한 eDMA/DMAMUX 범위를 Living Ref
 기존 Dictionary 항목과 달리 `baseline-import`로 소급하지 않는다.
 
 현재 Day 4 문서에 기록된 문자열 전송 및 `uint8_t[16]` 배열 복사 성공은 `Runtime=supplied`로 보존했다. 최신 S32K1xx RM Rev.14.2, 실제 RTD Header, GitHub 후보본 Target 재실행을 아직 수행하지 않았으므로 Document/Header/Runtime을 `verified/observed`로 과승격하지 않았다.
+
+---
+
+### v1.2 — 2026-08-09
+
+Day 5 FTM/PWM 학습 자료에서 FTM Register 범위를 Living Reference에 추가했다.
+
+추가:
+
+- `ftm-core-registers.md`
+- `ftm-pwm-sync-output-registers.md`
+- `ftm-fault-filter-config-registers.md`
+- FTM Core `SC/CNT/MOD/CnSC/CnV/CNTIN/STATUS/MODE`
+- Synchronization / Write Buffer / Output Control / Complementary PWM / Deadtime
+- Fault / Input Filter / Quadrature / Debug / Global Time Base
+- FTM 관련 Raw Value Decode
+- Register Master Index FTM coverage
+- `OPEN-007`
+
+추적 시작점:
+
+```text
+2026-08-09 / Day 5 FTM source
+```
+
+현재 검증된 Runtime evidence:
+
+```text
+Build PASS
+Board functional run PASS
+IP_FTM0 symbol usable
+C1SC offset 0x14 / C1V offset 0x18 access usable in the verified code
+FTM0_CH1 / PTD16 PWM brightness control functional
+```
+
+하지만 다음은 별도 검증으로 유지한다.
+
+```text
+Rev.14.2 FTM field-level direct comparison
+actual MCU Mask Set / Errata
+exact selected PCC/CSC preprocessor branch
+Debugger register snapshot
+PWM frequency/duty waveform measurement
+advanced synchronization/fault/filter/quadrature runtime tests
+```
+
+따라서 Core 항목에는 Runtime evidence를 연결하되 Advanced Register의 상세 설명을 Runtime verified로 과승격하지 않는다.
 
 ---
 

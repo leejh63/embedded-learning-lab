@@ -16,7 +16,7 @@ verification:
   hardware_tested: false
   measured: false
   fault_tested: false
-last_verified: 2026-08-08
+last_verified: 2026-08-09
 ---
 # S32K144 Register Master Index
 
@@ -104,6 +104,26 @@ Issue 칸에는 `OPEN-*`, `PROJECT-*`, `CORRECTION-*` ID만 기록한다. 단순
 | TCD `CSR.ESG/MAJORELINK/BWC` | Detailed | pending | pending | supplied | device | 2026-08-08 / Day 4 eDMA source | `OPEN-006` |
 | DMAMUX `CHCFG.SOURCE/TRIG/ENBL` | Detailed | pending | pending | supplied | device | 2026-08-08 / Day 4 eDMA source | `OPEN-006` |
 
+## FTM
+
+| Item | Coverage | Document | Header | Runtime | Scope | Tracking origin | Issue |
+|---|---|---|---|---|---|---|---|
+| `FTM_SC` (`PWMENn/TOF/TOIE/RF/RIE/CPWMS/CLKS/PS/FLTPS`) | Detailed | partial | partial | code-used | device | 2026-08-09 / Day 5 FTM source | `OPEN-007` |
+| `FTM_CNT` | Detailed | partial | partial | code-used | device | 2026-08-09 / Day 5 FTM source | `OPEN-007` |
+| `FTM_MOD` | Detailed | partial | partial | code-used | device | 2026-08-09 / Day 5 FTM source | `OPEN-007` |
+| `FTM_CnSC` (`CHF/CHIE/MS/ELS/DMA/...`) | Detailed | partial | partial | code-used | device | 2026-08-09 / Day 5 FTM source | `OPEN-007` |
+| `FTM_CnV` | Detailed | partial | partial | code-used | device | 2026-08-09 / Day 5 FTM source | `OPEN-007` |
+| `FTM_CNTIN` | Detailed | partial | pending | code-used | device | 2026-08-09 / Day 5 FTM source | `OPEN-007` |
+| `FTM_STATUS` | Detailed | partial | pending | not-used | device | 2026-08-09 / Day 5 FTM source | `OPEN-007` |
+| `FTM_MODE` | Detailed | partial | partial | code-used | device | 2026-08-09 / Day 5 FTM source | `OPEN-007` |
+| `FTM_SYNC/OUTINIT/OUTMASK/COMBINE/DEADTIME/EXTTRIG/POL` | Detailed | partial | pending | not-used | device | 2026-08-09 / Day 5 FTM source | `OPEN-007` |
+| `FTM_SYNCONF/INVCTRL/SWOCTRL/PWMLOAD/HCR` | Detailed | partial | pending | not-used | device | 2026-08-09 / Day 5 FTM source | `OPEN-007` |
+| `FTM_FMS/FILTER/FLTCTRL/CONF/FLTPOL` | Detailed | partial | pending | not-used | device | 2026-08-09 / Day 5 FTM source | `OPEN-007` |
+| `FTM_QDCTRL` / instance-specific QD support | Detailed | partial | pending | not-used | device | 2026-08-09 / Day 5 FTM source | `OPEN-007` |
+| `IP_FTM0` instance symbol | Partial | n/a | verified | code-used | project | 2026-08-09 / Day 5 verified code | `OPEN-007` |
+| `C1SC @ +0x14`, `C1V @ +0x18` offset access | Detailed | partial | n/a | observed | device | 2026-08-09 / Day 5 verified code | `OPEN-007` |
+| `FTM_MODE_WPDIS_MASK`, `FTM_SC_PWMEN1_MASK`, `FTM_SC_PS()`, `FTM_SC_CLKS()` | Partial | n/a | verified | code-used | project | 2026-08-09 / Day 5 verified code | `OPEN-007` |
+
 ## NVIC / SCB / Vector
 
 | Item | Coverage | Document | Header | Runtime | Scope | Tracking origin | Issue |
@@ -144,6 +164,9 @@ Issue 칸에는 `OPEN-*`, `PROJECT-*`, `CORRECTION-*` ID만 기록한다. 단순
 | eDMA/TCD/Minor/Major Loop | Detailed | device | [eDMA/DMAMUX](edma-dmamux-registers.md), [Glossary](glossary.md) |
 | Address Modulo/Scatter-Gather/Channel Linking/BWC | Detailed | mixed | [eDMA/DMAMUX](edma-dmamux-registers.md), [Glossary](glossary.md) |
 | DMAMUX Request Routing | Detailed | device | [eDMA/DMAMUX](edma-dmamux-registers.md) |
+| FTM Counter/PWM/Input Capture/Output Compare | Detailed | mixed | [FTM Core](ftm-core-registers.md), [Concept](../ftm/ftm-counter-channel-and-pwm.md) |
+| FTM Write Buffer/Synchronization/Loading Point/Deadtime | Detailed | mixed | [FTM PWM/Sync](ftm-pwm-sync-output-registers.md) |
+| FTM Fault/Filter/Quadrature/Debug | Detailed | device | [FTM Fault/Filter](ftm-fault-filter-config-registers.md) |
 
 ## 향후 추가 대상
 
@@ -154,7 +177,6 @@ ADC
 LPUART
 LPSPI
 FlexCAN
-FTM/PWM
 LPTMR
 RTC
 Flash/FTFC
@@ -178,3 +200,6 @@ RCM/Reset
 | Project RAM Vector install | [Vector Debugging](../../../debugging/s32k144/lpit-interrupt-vector-table.md), `PROJECT-001` |
 | eDMA command/TCD/DMAMUX baseline | [eDMA Architecture](../edma/edma-architecture-tcd-and-transfer-flow.md), [Addressing/SG/BWC](../edma/edma-addressing-modulo-scatter-gather-and-bwc.md), [DMAMUX Concept](../edma/dmamux-and-peripheral-dma-requests.md), [Software-trigger Lab](../../../labs/s32k144/edma-software-trigger-memory-copy.md), [Example](../../../examples/s32k144/edma-software-trigger-memory-copy/), [eDMA Source Index](../../../references/s32k144-edma-document-index.md) |
 | eDMA current RM/Header verification | [eDMA / DMAMUX Registers](edma-dmamux-registers.md), `OPEN-006` |
+| FTM core PWM register use | [FTM Core Registers](ftm-core-registers.md), [PWM Lab](../../../labs/s32k144/ftm-pwm-button-brightness-control.md), [Example](../../../examples/s32k144/ftm-pwm-button-brightness-control/), `OPEN-007` |
+| FTM advanced synchronization/output | [FTM PWM / Synchronization / Output Registers](ftm-pwm-sync-output-registers.md), `OPEN-007` |
+| FTM fault/filter/quadrature | [FTM Fault / Filter / Configuration Registers](ftm-fault-filter-config-registers.md), `OPEN-007` |
