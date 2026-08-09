@@ -16,7 +16,7 @@ verification:
   hardware_tested: false
   measured: false
   fault_tested: false
-last_verified: 2026-08-08
+last_verified: 2026-08-09
 ---
 # S32K144 Raw Register Value Catalog
 
@@ -442,7 +442,82 @@ DLASTSGA = -16, ESG=0
 
 ---
 
-## 25. Raw Value Decode 절차
+## 25. `0x00000004u` — FTM_MODE reset/current Day 5 value
+
+```text
+WPDIS[2] = 1
+other MODE fields = 0
+```
+
+Day 5 검증 코드는 `FTM_MODE_WPDIS_MASK`를 사용하며 Build/Board Run이 확인되었다. 전체 MODE readback은 아직 Debugger capture로 확인하지 않았다.
+
+정본: [FTM Core Registers](ftm-core-registers.md)
+
+---
+
+## 26. `0x00020003u` / `0x0002001Bu` — FTM_SC Day 5 control values
+
+Counter start 전:
+
+```text
+PWMEN1 = 1 → bit17
+PS = 3      → /8
+CLKS = 0
+≈ 0x00020003
+```
+
+Counter start 후:
+
+```text
+CLKS = 3 → bits4:3 = 0x18
+≈ 0x0002001B
+```
+
+`TOF`, `RF` 같은 Hardware status가 추가되면 Runtime 전체 Raw Value는 달라질 수 있다.
+
+---
+
+## 27. `0x00000028u` — FTM_C1SC Edge-Aligned PWM configuration
+
+```text
+MSB:MSA   = 10
+ELSB:ELSA = 10
+```
+
+제공된 Rev.13 기반 분석에서는 EPWM high-true 설정으로 해석한다. Cookbook의 polarity 주석과 충돌 기록이 있으므로 `OPEN-007`을 함께 본다.
+
+Day 5 보드의 Green LED는 Active-Low이므로 PWM logical high duty와 LED ON time을 동일한 개념으로 취급하지 않는다.
+
+---
+
+## 28. `0x000003E7u` — FTM_MOD = 999
+
+```text
+Counter range = 0 ... 999
+Counter ticks per period = 1000
+```
+
+Day 5 설정의 계산상 Counter Clock이 1 MHz이면 목표 PWM은 약 1 kHz다. 실제 1.000 kHz 파형은 아직 계측하지 않았다.
+
+---
+
+## 29. FTM_C1V `1000 / 750 / 500 / 250 / 0`
+
+Day 5 5단계 PWM compare 값:
+
+| 단계 | C1V | Hex |
+|---:|---:|---:|
+| 0 | 1000 | `0x03E8` |
+| 1 | 750 | `0x02EE` |
+| 2 | 500 | `0x01F4` |
+| 3 | 250 | `0x00FA` |
+| 4 | 0 | `0x0000` |
+
+현재는 기능 동작만 Board에서 확인되었고 각 Duty의 파형 실측은 Pending이다.
+
+---
+
+## 30. Raw Value Decode 절차
 
 새로운 값이 나오면 다음 순서로 분석한다.
 

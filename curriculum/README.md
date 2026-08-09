@@ -25,9 +25,15 @@
   - [eDMA Architecture, TCD and Transfer Flow](s32k144/edma/edma-architecture-tcd-and-transfer-flow.md)
   - [eDMA Addressing, Modulo, Scatter-Gather and BWC](s32k144/edma/edma-addressing-modulo-scatter-gather-and-bwc.md)
   - [DMAMUX and Peripheral DMA Requests](s32k144/edma/dmamux-and-peripheral-dma-requests.md)
+- FTM
+  - [FTM Counter, Channel and PWM](s32k144/ftm/ftm-counter-channel-and-pwm.md)
+  - [FTM Input Capture, Output Compare and Events](s32k144/ftm/ftm-input-capture-output-compare-and-events.md)
 - Register Reference
   - [S32K144 Register Reference](s32k144/register-reference/README.md)
   - [Register Master Index](s32k144/register-reference/register-index.md)
   - [eDMA / DMAMUX Register Reference](s32k144/register-reference/edma-dmamux-registers.md)
+  - [FTM Core Registers](s32k144/register-reference/ftm-core-registers.md)
+  - [FTM PWM / Synchronization / Output Registers](s32k144/register-reference/ftm-pwm-sync-output-registers.md)
+  - [FTM Fault / Filter / Configuration Registers](s32k144/register-reference/ftm-fault-filter-config-registers.md)
 
 주제가 실제로 추가될 때 필요한 하위 디렉터리를 생성합니다.

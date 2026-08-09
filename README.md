@@ -102,6 +102,19 @@ S32K344는 S32K3 계열이므로 S32K144용 S32K1 RTD 설정과 API를 그대로
 
 현재 eDMA 학습은 Software-triggered Memory-to-Memory를 중심으로 한다. Peripheral-triggered DMA, 실제 DMAMUX Request Source, DMA Interrupt, Scatter-Gather/BWC 실측은 후속 검증 범위다.
 
+### FTM / PWM
+
+- 기본 구조/PWM: [FTM Counter, Channel and PWM](curriculum/s32k144/ftm/ftm-counter-channel-and-pwm.md)
+- Capture/Compare: [FTM Input Capture, Output Compare and Events](curriculum/s32k144/ftm/ftm-input-capture-output-compare-and-events.md)
+- 실습: [FTM PWM Button Brightness Control Lab](labs/s32k144/ftm-pwm-button-brightness-control.md)
+- 코드: [FTM PWM Button Brightness Control Example](examples/s32k144/ftm-pwm-button-brightness-control/)
+- Core Register: [FTM Core Registers](curriculum/s32k144/register-reference/ftm-core-registers.md)
+- PWM/Sync Register: [FTM PWM, Synchronization and Output Registers](curriculum/s32k144/register-reference/ftm-pwm-sync-output-registers.md)
+- Fault/Filter Register: [FTM Fault, Filter and Configuration Registers](curriculum/s32k144/register-reference/ftm-fault-filter-config-registers.md)
+- 자료: [S32K144 FTM Document Index](references/s32k144-ftm-document-index.md)
+
+현재 Day 5 FTM 학습은 FTM0_CH1을 이용한 PTD16 PWM 출력과 SW2 기반 5단계 밝기 제어까지 Build/Board 동작을 확인했다. Register Snapshot과 실제 1 kHz/Duty 파형 계측, Input Capture/Output Compare/Fault/Synchronization Runtime 검증은 후속 범위다.
+
 ### S32K144 Register Reference
 
 실습과 독립적으로 누적 관리하는 Register/Field/Raw Value 기준선입니다.

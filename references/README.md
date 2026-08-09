@@ -21,4 +21,5 @@
 - [Clock and LPIT Document Index](s32k144-clock-lpit-document-index.md)
 - [S32K144 Interrupt Document Index](s32k144-interrupt-document-index.md)
 - [S32K144 eDMA Document Index](s32k144-edma-document-index.md)
+- [S32K144 FTM Document Index](s32k144-ftm-document-index.md)
 - [S32K144 Register Document Index](s32k144-register-document-index.md)
