@@ -10,9 +10,9 @@ environment:
   rtd: S32K1_S32M24x RTD AUTOSAR R21-11 3.0.0 QLP06
 verification:
   document_checked: false
-  code_tested: true
+  code_tested: false
   register_checked: false
-  hardware_tested: true
+  hardware_tested: false
   measured: false
   fault_tested: false
 last_verified: 2026-08-09
@@ -52,6 +52,11 @@ S32K144EVB Green LED
 - [Clock Sources and Oscillators](../clock/clock-sources-and-oscillators.md)
 - [SPLL, Clock Tree and Clock Domains](../clock/spll-clock-tree-and-clock-domains.md)
 - [FTM Input Capture, Output Compare and Events](ftm-input-capture-output-compare-and-events.md)
+- [FTM PWM Button Brightness Control Lab](../../../labs/s32k144/ftm-pwm-button-brightness-control.md)
+- [FTM PWM Button Brightness Control Example](../../../examples/s32k144/ftm-pwm-button-brightness-control/)
+- [FTM Core Registers](../register-reference/ftm-core-registers.md)
+- [FTM PWM / Synchronization / Output Registers](../register-reference/ftm-pwm-sync-output-registers.md)
+- [FTM Document Index](../../../references/s32k144-ftm-document-index.md)
 - [Register Access Fundamentals](../register-reference/register-access-fundamentals.md)
 
 ---
@@ -666,4 +671,4 @@ Cookbook 0x28 polarity 충돌 파형 확인
 실제 MCU Mask Set / Errata 확인
 ```
 
-따라서 현재 상태를 `code-tested`, `hardware-tested`로 기록하되 `document-checked`, `register-checked`, `measured`까지 완료된 것으로 표현하지 않는다.
+관련 Lab/Example은 `code-tested`, `hardware-tested` evidence를 갖는다. 이 Concept 문서는 PWM 외의 FTM 구조까지 설명하므로 문서 전체 Front Matter는 보수적으로 `code_tested: false`, `hardware_tested: false`를 유지하고, 실제 실행 근거는 관련 Lab/Example과 Register Master Index에서 추적한다.

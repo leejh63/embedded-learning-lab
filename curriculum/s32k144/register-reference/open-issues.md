@@ -220,7 +220,7 @@ Source conflict도 별도로 유지한다.
 ```text
 Cookbook의 CnSC=0x28 polarity comment와 RM EPWM encoding 차이
 2016 Draft H의 FTMEN=0 write 관련 경고와 후속 RM/Cookbook 동작 설명의 불일치
-Generic QDCTRL 설명을 FTM0 지원으로 일반화하면 안 되는 instance 차이
+QDCTRL의 instance별 지원 범위는 source analysis에 차이가 있으므로 Rev.14.2 직접 확인 전 FTM0 지원 여부를 확정하지 않음
 ```
 
 현재 판정:
@@ -239,6 +239,7 @@ Current Revision closure = OPEN
 - [FTM Fault / Filter / Configuration Registers](ftm-fault-filter-config-registers.md)
 - [FTM PWM Lab](../../../labs/s32k144/ftm-pwm-button-brightness-control.md)
 - [FTM PWM Example](../../../examples/s32k144/ftm-pwm-button-brightness-control/)
+- [FTM Document Index](../../../references/s32k144-ftm-document-index.md)
 
 ## PROJECT-001 — RAM Vector Table and runtime IRQ48 installation
 

@@ -11,9 +11,9 @@ environment:
 scope: device
 verification:
   document_checked: false
-  code_tested: true
+  code_tested: false
   register_checked: false
-  hardware_tested: true
+  hardware_tested: false
   measured: false
   fault_tested: false
 last_verified: 2026-08-09
@@ -21,7 +21,7 @@ last_verified: 2026-08-09
 # FTM Core Register Reference
 
 
-이 문서는 FTM의 Counter, Channel, PWM 기본 동작에 직접 관여하는 Register를 정리한다. Day 5에서 실제 Build 및 Board Run이 확인된 `FTM0_CH1` PWM 코드를 Runtime evidence로 연결한다.
+이 문서는 FTM의 Counter, Channel, PWM 기본 동작에 직접 관여하는 Register를 정리한다. Day 5에서 실제 Build 및 Board Run이 확인된 `FTM0_CH1` PWM 코드를 Runtime evidence로 연결한다. 다만 이 문서는 사용하지 않은 Core Field까지 함께 다루므로 문서 전체 Front Matter는 검증 완료로 올리지 않고, 항목별 Runtime 상태는 `register-index.md`에서 관리한다.
 
 현재 검증 경계:
 
@@ -39,6 +39,7 @@ Debugger register snapshot / oscilloscope waveform = pending
 - [FTM PWM Button Brightness Control Lab](../../../labs/s32k144/ftm-pwm-button-brightness-control.md)
 - [FTM PWM Example](../../../examples/s32k144/ftm-pwm-button-brightness-control/)
 - [Register Reference Open Issues](open-issues.md) — `OPEN-007`
+- [FTM Document Index](../../../references/s32k144-ftm-document-index.md)
 
 > 세부 Offset/Field 설명에는 제공된 학습 자료의 Draft H 및 Rev.13 대조 결과가 포함되어 있다. 현재 저장소 기준인 Rev.14.2 본문 직접 대조가 끝나기 전까지 `document_checked: false`를 유지한다.
 
@@ -1226,7 +1227,7 @@ Channel DMA 기능 Enable.
 
 단 실제 S32K144 DMA Request 생성 조건은 `CHIE`와 조합해서 확인해야 한다.
 
-Stage 1-3 문서에서 정리한 대로 해당 RM 구현에서는 `DMA=1, CHIE=1` 조합이 DMA Request 생성과 연관된다.
+제공된 FTM source analysis에서는 `DMA=1, CHIE=1` 조합이 DMA Request 생성과 연관된 것으로 정리되어 있다. 현재 Rev.14.2와 실제 RTD/DMAMUX 경로 직접 대조가 끝나기 전까지는 `OPEN-007` 범위로 유지한다.
 
 ---
 
@@ -1842,7 +1843,7 @@ raw == expected
 
 ## 14. Day 5에서 실제 확인할 Field
 
-## FTM_SC
+### FTM_SC
 
 ```text
 PWMEN1 = 1
@@ -1855,19 +1856,19 @@ RIE    = 0
 TOF는 실행 후 1일 수 있음
 ```
 
-## FTM_CNT
+### FTM_CNT
 
 ```text
 0~999 변화
 ```
 
-## FTM_MOD
+### FTM_MOD
 
 ```text
 999
 ```
 
-## FTM_C1SC
+### FTM_C1SC
 
 ```text
 MSB=1
@@ -1882,7 +1883,7 @@ DMA=0
 CHF/CHOV는 실행 중 변할 수 있음
 ```
 
-## FTM_C1V
+### FTM_C1V
 
 Button에 따라:
 
@@ -1890,19 +1891,19 @@ Button에 따라:
 1000 → 750 → 500 → 250 → 0
 ```
 
-## FTM_CNTIN
+### FTM_CNTIN
 
 ```text
 0
 ```
 
-## FTM_STATUS
+### FTM_STATUS
 
 ```text
 CH1F가 1일 수 있음
 ```
 
-## FTM_MODE
+### FTM_MODE
 
 ```text
 WPDIS=1
@@ -1965,7 +1966,7 @@ STATUS.CHnF Mirror
 
 ## 16. 잘못 설정했을 때 대표 증상
 
-## `PWMEN1=0`
+### `PWMEN1=0`
 
 ```text
 CNT 정상
@@ -1974,59 +1975,59 @@ C1V 정상
 그러나 Output 없음
 ```
 
-## `CLKS=0`
+### `CLKS=0`
 
 ```text
 CNT 정지
 PWM 정지
 ```
 
-## `PS` 오류
+### `PS` 오류
 
 ```text
 PWM 주파수 계산값과 실제값 불일치
 ```
 
-## `CPWMS=1` 실수
+### `CPWMS=1` 실수
 
 ```text
 Up-Down Counting
 → 예상 주기 변화
 ```
 
-## `MOD` 오류
+### `MOD` 오류
 
 ```text
 Period/Frequency 오류
 ```
 
-## `CnSC MS/ELS` 오류
+### `CnSC MS/ELS` 오류
 
 ```text
 Input Capture / Output Compare / PWM Mode가 달라짐
 출력 극성/동작이 달라짐
 ```
 
-## `C1V` 오류
+### `C1V` 오류
 
 ```text
 Duty 오류
 0%/100% 경계 오류
 ```
 
-## `CNT` 반복 Write
+### `CNT` 반복 Write
 
 ```text
 Counter 계속 CNTIN으로 Reset
 ```
 
-## `CNTIN` non-zero인데 초기화 순서 오류
+### `CNTIN` non-zero인데 초기화 순서 오류
 
 ```text
 첫 Clock Start 시 기대와 다른 0 기반 시작 가능
 ```
 
-## `WPDIS=0`
+### `WPDIS=0`
 
 ```text
 Write-Protected Field 변경이 반영되지 않음
@@ -2038,18 +2039,18 @@ Write-Protected Field 변경이 반영되지 않음
 
 | 항목 | Cookbook | RM Hardware | 현재 RTD |
 |---|---|---|---|
-| Instance | `FTM0` | FTM0 | `IP_FTM0` 확인 |
-| SC | `FTM0->SC` | offset `0x00` | `IP_FTM0->SC` 후보/사용중 |
-| CNT | `FTM0->CNT` | `0x04` | `IP_FTM0->CNT` 후보/사용중 |
-| MOD | `FTM0->MOD` | `0x08` | `IP_FTM0->MOD` 후보/사용중 |
-| C1SC | `CONTROLS[1].CnSC` | `0x14` | exact member 확인 대기 |
-| C1V | `CONTROLS[1].CnV` | `0x18` | exact member 확인 대기 |
-| CNTIN | `FTM0->CNTIN` | `0x4C` | `IP_FTM0->CNTIN` 후보/사용중 |
-| STATUS | `FTM0->STATUS` | `0x50` | 확인 대기 |
-| MODE | `FTM0->MODE` | `0x54` | `IP_FTM0->MODE` 후보/사용중 |
-| CnSC Mask | `FTM_CnSC_*` | Field는 동일 | `FTM_CSC_*` Compiler hint |
+| Instance | `FTM0` | FTM0 | `IP_FTM0` Build 확인 |
+| SC | `FTM0->SC` | offset `0x00` | `IP_FTM0->SC` Build 확인 |
+| CNT | `FTM0->CNT` | `0x04` | `IP_FTM0->CNT` Build 확인 |
+| MOD | `FTM0->MOD` | `0x08` | `IP_FTM0->MOD` Build 확인 |
+| C1SC | `CONTROLS[1].CnSC` | `0x14` | 정식 Channel member 미확정, offset 접근 Board Run 확인 |
+| C1V | `CONTROLS[1].CnV` | `0x18` | 정식 Channel member 미확정, offset 접근 Board Run 확인 |
+| CNTIN | `FTM0->CNTIN` | `0x4C` | 현재 검증 코드에서 직접 사용하지 않음 |
+| STATUS | `FTM0->STATUS` | `0x50` | 현재 검증 코드에서 직접 사용하지 않음 |
+| MODE | `FTM0->MODE` | `0x54` | `IP_FTM0->MODE` Build 확인 |
+| CnSC Mask | `FTM_CnSC_*` | Field 의미는 RM 기준 | `FTM_CSC_*` branch 또는 raw `0x28` 중 실제 선택 branch 미확정 |
 
-정확한 Current RTD member/macro는 Stage 4에서 현재 설치 Header를 기준으로 최종 확정한다.
+현재 코드가 직접 사용한 RTD symbol/member와 실제 선택된 호환 Preprocessor branch를 구분한다. 미확정 항목은 `OPEN-007`에서 추적한다.
 
 ---
 
@@ -2057,7 +2058,7 @@ Write-Protected Field 변경이 반영되지 않음
 
 현재 확인된 주요 충돌:
 
-## CnSC `ELSB:ELSA=10` EPWM Polarity
+### CnSC `ELSB:ELSA=10` EPWM Polarity
 
 Cookbook Rev.5:
 
@@ -2101,7 +2102,7 @@ RM 우선
 ---
 
 
-## 21. Source Map
+## 20. Source Map
 
 | 항목 | Reference |
 |---|---|

@@ -33,6 +33,10 @@ FTM Channel은 PWM 출력만 담당하지 않는다. Mode에 따라 **외부 Edg
 - [Interrupt Routing, NVIC and Vector Table](../interrupts/interrupt-routing-nvic-and-vector-table.md)
 - [eDMA Architecture, TCD and Transfer Flow](../edma/edma-architecture-tcd-and-transfer-flow.md)
 - [DMAMUX and Peripheral DMA Requests](../edma/dmamux-and-peripheral-dma-requests.md)
+- [FTM Core Registers](../register-reference/ftm-core-registers.md)
+- [FTM PWM / Synchronization / Output Registers](../register-reference/ftm-pwm-sync-output-registers.md)
+- [FTM Fault / Filter / Configuration Registers](../register-reference/ftm-fault-filter-config-registers.md)
+- [FTM Document Index](../../../references/s32k144-ftm-document-index.md)
 
 ---
 

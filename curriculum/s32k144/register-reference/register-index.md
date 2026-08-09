@@ -108,14 +108,17 @@ Issue 칸에는 `OPEN-*`, `PROJECT-*`, `CORRECTION-*` ID만 기록한다. 단순
 
 | Item | Coverage | Document | Header | Runtime | Scope | Tracking origin | Issue |
 |---|---|---|---|---|---|---|---|
-| `FTM_SC` (`PWMENn/TOF/TOIE/RF/RIE/CPWMS/CLKS/PS/FLTPS`) | Detailed | partial | partial | code-used | device | 2026-08-09 / Day 5 FTM source | `OPEN-007` |
+| `FTM_SC` (`PWMEN1/CPWMS/CLKS/PS`) | Detailed | partial | verified | code-used | device | 2026-08-09 / Day 5 FTM source | `OPEN-007` |
+| `FTM_SC` (`TOF/TOIE/RF/RIE/FLTPS`) | Detailed | partial | pending | not-used | device | 2026-08-09 / Day 5 FTM source | `OPEN-007` |
 | `FTM_CNT` | Detailed | partial | partial | code-used | device | 2026-08-09 / Day 5 FTM source | `OPEN-007` |
 | `FTM_MOD` | Detailed | partial | partial | code-used | device | 2026-08-09 / Day 5 FTM source | `OPEN-007` |
-| `FTM_CnSC` (`CHF/CHIE/MS/ELS/DMA/...`) | Detailed | partial | partial | code-used | device | 2026-08-09 / Day 5 FTM source | `OPEN-007` |
+| `FTM_CnSC` (`MS/ELS`) | Detailed | partial | partial | code-used | device | 2026-08-09 / Day 5 FTM source | `OPEN-007` |
+| `FTM_CnSC` (`CHF/CHIE/DMA/TRIGMODE/ICRST`) | Detailed | partial | pending | not-used | device | 2026-08-09 / Day 5 FTM source | `OPEN-007` |
 | `FTM_CnV` | Detailed | partial | partial | code-used | device | 2026-08-09 / Day 5 FTM source | `OPEN-007` |
-| `FTM_CNTIN` | Detailed | partial | pending | code-used | device | 2026-08-09 / Day 5 FTM source | `OPEN-007` |
+| `FTM_CNTIN` | Detailed | partial | pending | not-used | device | 2026-08-09 / Day 5 FTM source | `OPEN-007` |
 | `FTM_STATUS` | Detailed | partial | pending | not-used | device | 2026-08-09 / Day 5 FTM source | `OPEN-007` |
-| `FTM_MODE` | Detailed | partial | partial | code-used | device | 2026-08-09 / Day 5 FTM source | `OPEN-007` |
+| `FTM_MODE.WPDIS` | Detailed | partial | verified | code-used | device | 2026-08-09 / Day 5 FTM source | `OPEN-007` |
+| `FTM_MODE` other fields | Detailed | partial | pending | not-used | device | 2026-08-09 / Day 5 FTM source | `OPEN-007` |
 | `FTM_SYNC/OUTINIT/OUTMASK/COMBINE/DEADTIME/EXTTRIG/POL` | Detailed | partial | pending | not-used | device | 2026-08-09 / Day 5 FTM source | `OPEN-007` |
 | `FTM_SYNCONF/INVCTRL/SWOCTRL/PWMLOAD/HCR` | Detailed | partial | pending | not-used | device | 2026-08-09 / Day 5 FTM source | `OPEN-007` |
 | `FTM_FMS/FILTER/FLTCTRL/CONF/FLTPOL` | Detailed | partial | pending | not-used | device | 2026-08-09 / Day 5 FTM source | `OPEN-007` |

@@ -40,7 +40,7 @@ S32K144 FTM counter, PWM, Input Capture, Output Compare, synchronization, output
 
 ## 1. 원본 학습 자료
 
-GitHub 정식화의 직접 입력은 Day 5 FTM Working Bundle이다.
+GitHub 정식화의 직접 입력은 Day 5 FTM 학습 자료 세트다.
 
 ```text
 day05_ftm_pwm_stage1_concepts_v0.1.md
@@ -76,13 +76,13 @@ day05_ftm_pwm_main_build_probe_v0.2.c
 | 현재 RTD/device header | R21-11 3.0.0 QLP06 프로젝트 | 현재 `IP_*`, typedef, field macro 확인 |
 | S32K144EVB Schematic | Rev. C1 | Board 연결과 Pin 경로 확인 |
 
-Day 5 Working Bundle에는 과거 자료가 혼재한다.
+Day 5 입력 자료에는 서로 다른 Revision을 기준으로 작성된 분석이 혼재한다.
 
 ```text
-Stage 3A / 3B의 초기 상세 분석
+초기 Core / PWM-Synchronization Register 분석
 → S32K144 RM Rev.1 Draft H, 2016-02 기반 내용 포함
 
-Stage 3C와 conflict 재대조
+Fault/Filter 및 conflict 재대조 자료
 → S32K1xx RM Rev.13, 2020-04 직접 대조
 
 현재 Repository baseline
@@ -178,7 +178,7 @@ RESOLVED for Day 5 scope
 
 Quadrature 실습은 FTM1/FTM2 대상에서 별도 확인한다.
 
-### C-FTM-004 — Stage 3A/3B source baseline upgrade
+### C-FTM-004 — 초기 Register source baseline 차이
 
 초기 Register 상세 문서는 Draft H 중심으로 작성되었고, 이후 Rev.13에서 핵심 항목을 재대조했다.
 

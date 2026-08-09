@@ -85,6 +85,7 @@ Debugging 문서     → 실제 실패 현상, 원인, 관찰값과 해결 과�
 - [Clock and LPIT Polling RGB Mode Lab](../../../labs/s32k144/clock-lpit-polling-rgb-mode.md)
 - [공식 자료 인덱스](../../../references/s32k144-register-document-index.md)
 - [eDMA 자료 인덱스](../../../references/s32k144-edma-document-index.md)
+- [FTM 자료 인덱스](../../../references/s32k144-ftm-document-index.md)
 
 ## 추적 규칙
 

@@ -38,6 +38,7 @@ Rev.14.2 direct field-level comparison = pending
 - [FTM Counter, Channel and PWM](../ftm/ftm-counter-channel-and-pwm.md)
 - [FTM PWM Button Brightness Control Lab](../../../labs/s32k144/ftm-pwm-button-brightness-control.md)
 - [Register Reference Open Issues](open-issues.md) — `OPEN-007`
+- [FTM Document Index](../../../references/s32k144-ftm-document-index.md)
 
 > 이 문서의 상세 Field 설명은 제공된 학습 자료의 역사적 RM 분석을 포함한다. 최신 Rev.14.2와 실제 RTD Header를 직접 대조하기 전에는 Advanced 기능을 검증 완료로 표시하지 않는다.
 
@@ -1514,7 +1515,7 @@ Trigger 재사용 방식/레벨 유지 정책에 영향을 준다.
 
 ## 56. Legacy vs Enhanced Synchronization
 
-## Legacy (`SYNCMODE=0`)
+### Legacy (`SYNCMODE=0`)
 
 주로:
 
@@ -1529,7 +1530,7 @@ SYNC.TRIGn/SWSYNC
 
 제약과 상호작용이 많다.
 
-## Enhanced (`SYNCMODE=1`)
+### Enhanced (`SYNCMODE=1`)
 
 ```text
 SWWRBUF
@@ -1971,7 +1972,7 @@ Up Counting:
 
 RM은 Register마다 Update 규칙을 다르게 정의한다.
 
-## Counter Disabled (`CLKS=0`)
+### Counter Disabled (`CLKS=0`)
 
 ```text
 MOD/HCR/CNTIN/CnV Write
@@ -2187,7 +2188,7 @@ HCR      ≈ 0x00000000
 
 ## 83. 잘못 설정했을 때 대표 증상
 
-## OUTMASK CH1=1
+### OUTMASK CH1=1
 
 ```text
 CNT 정상
@@ -2196,41 +2197,41 @@ PWM Logic 정상
 하지만 PTD16 Output은 inactive state로 강제
 ```
 
-## POL1=1
+### POL1=1
 
 ```text
 Output Polarity 반전
 → LED 밝기 방향이 예상과 반대가 될 수 있음
 ```
 
-## COMBINE/COMP 실수
+### COMBINE/COMP 실수
 
 ```text
 CH0/CH1이 독립 Channel이 아니라 Pair 기능으로 동작
 ```
 
-## DTEN=1 + Deadtime 값 non-zero
+### DTEN=1 + Deadtime 값 non-zero
 
 ```text
 Edge에 Delay 삽입
 → 기대 Duty/Timing과 달라짐
 ```
 
-## SWOCTRL CH1OC=1
+### SWOCTRL CH1OC=1
 
 ```text
 PWM Logic보다 Software Forced Output이 우선
 → LED가 고정될 수 있음
 ```
 
-## OUTMASK/INVCTRL/SWOCTRL Buffer Update 설정 오류
+### OUTMASK/INVCTRL/SWOCTRL Buffer Update 설정 오류
 
 ```text
 CPU Write했는데 즉시 반영되지 않거나
 예상하지 않은 Trigger에서 반영
 ```
 
-## SWSYNC/HW Trigger 혼용 오류
+### SWSYNC/HW Trigger 혼용 오류
 
 Legacy Mode에서 예측 불가능 동작 가능.
 

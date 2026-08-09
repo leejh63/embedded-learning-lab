@@ -147,6 +147,8 @@ advanced synchronization/fault/filter/quadrature runtime tests
 
 따라서 Core 항목에는 Runtime evidence를 연결하되 Advanced Register의 상세 설명을 Runtime verified로 과승격하지 않는다.
 
+통합 검수에서 FTM Concept/Core Reference의 문서 전체 Front Matter는 보수적으로 미검증 상태를 유지하도록 정리했다. 실제 Build/Board 성공은 Lab/Example과 `register-index.md`의 항목별 `Runtime` evidence로 추적한다. 또한 현재 검증 코드에서 직접 사용하지 않은 `CNTIN`, Advanced `SC/CnSC/MODE` Field는 `not-used`로 분리했다.
+
 ---
 
 ### Phase 4 독립 검수 반영

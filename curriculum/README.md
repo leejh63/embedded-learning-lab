@@ -32,5 +32,8 @@
   - [S32K144 Register Reference](s32k144/register-reference/README.md)
   - [Register Master Index](s32k144/register-reference/register-index.md)
   - [eDMA / DMAMUX Register Reference](s32k144/register-reference/edma-dmamux-registers.md)
+  - [FTM Core Registers](s32k144/register-reference/ftm-core-registers.md)
+  - [FTM PWM / Synchronization / Output Registers](s32k144/register-reference/ftm-pwm-sync-output-registers.md)
+  - [FTM Fault / Filter / Configuration Registers](s32k144/register-reference/ftm-fault-filter-config-registers.md)
 
 주제가 실제로 추가될 때 필요한 하위 디렉터리를 생성합니다.

@@ -39,6 +39,7 @@ S32K144 FTM0 quadrature support = do not assume; FTM1/FTM2 are the planned QD ta
 - [FTM PWM / Synchronization / Output Registers](ftm-pwm-sync-output-registers.md)
 - [FTM Input Capture, Output Compare and Events](../ftm/ftm-input-capture-output-compare-and-events.md)
 - [Register Reference Open Issues](open-issues.md) — `OPEN-007`
+- [FTM Document Index](../../../references/s32k144-ftm-document-index.md)
 
 ## 핵심 질문
 
@@ -52,7 +53,7 @@ S32K144 FTM0 quadrature support = do not assume; FTM1/FTM2 are the planned QD ta
 8. `FSTATE=0`의 Safe Value와 `FSTATE=1`의 High-Z는 어떤 차이인가?
 9. `FLTPOL`과 `POL`은 서로 무엇이 다른가?
 10. Quadrature Decoder가 Encoder의 A/B 신호로 방향과 위치를 어떻게 계산하는가?
-11. **왜 Day 5에서 쓰는 FTM0에는 QDCTRL을 사용하면 안 되는가?**
+11. Day 5의 FTM0에 QDCTRL 기능을 바로 적용하지 않는 이유는 무엇인가?
 12. Breakpoint를 걸었을 때 PWM LED가 특정 상태로 멈추는 이유는 무엇인가?
 13. `BDMMODE`는 Debug 중 Counter/Output에 어떤 영향을 주는가?
 14. `LDFQ`는 Reload Opportunity와 Reload Point를 어떻게 구분하는가?
@@ -62,9 +63,9 @@ S32K144 FTM0 quadrature support = do not assume; FTM1/FTM2 are the planned QD ta
 
 ## 1. 문서 기준 변경 — 매우 중요
 
-Core Register Reference/3B는 업로드되어 있던 2016 Draft H를 중심으로 작성하였다.
+초기 Core/PWM-Synchronization source에는 2016 Draft H 기반 분석이 포함되어 있다.
 
-이번 Fault/Filter Reference부터는 직접 확인 가능한 더 최신 정본 계열 문서인:
+Fault/Filter source에서는 직접 확인 가능한 더 최신 정본 계열 문서인:
 
 ```text
 S32K1xx Series Reference Manual
@@ -87,7 +88,7 @@ Rev.14.2
 그러나 현재 확보된 학습 자료 세트에는 Rev.14.2 본문 전체가 포함되어 있지 않으므로
 이번 문서의 **Field-Level 설명은 Rev.13을 직접 대조한 결과**를 사용한다.
 
-따라서 최종 v1.0 승격 조건:
+따라서 현재 Reference 검증을 닫기 위한 조건:
 
 ```text
 Rev.14.2 본문 확보
@@ -112,30 +113,18 @@ Rev.14.2 본문 확보
 | `0x84` | `FTM_CONF` | Reload Frequency / Debug / Global Time Base | `0x00000000` |
 | `0x88` | `FTM_FLTPOL` | Fault Input Polarity | `0x00000000` |
 
-## S32K144 Instance별 중요 차이
+### S32K144 Instance별 중요 차이
 
-S32K144의 FTM은 모두 8 Channel이지만 기능이 완전히 동일하지 않다.
+제공된 chip-specific source analysis는 FTM Instance별 기능 차이를 다음과 같이 정리하고 있다. 이 표의 Quadrature Decoder 지원 여부는 현재 Rev.14.2 본문과 실제 device header 직접 대조가 끝나기 전까지 `partial` evidence로 취급한다.
 
-| Instance | Channels | Fault Inputs | Quadrature Decoder |
+| Instance | Channels | Fault Inputs | Quadrature Decoder — source analysis |
 |---|---:|---:|---|
-| `FTM0` | 8 | 4 | **No** |
-| `FTM1` | 8 | 4 | **Yes** |
-| `FTM2` | 8 | 4 | **Yes** |
-| `FTM3` | 8 | 4 | **No** |
+| `FTM0` | 8 | 4 | No |
+| `FTM1` | 8 | 4 | Yes |
+| `FTM2` | 8 | 4 | Yes |
+| `FTM3` | 8 | 4 | No |
 
-즉 현재 Day 5:
-
-```text
-FTM0_CH1 PWM
-```
-
-에서는:
-
-```text
-FTM0_QDCTRL → 기능 미지원
-```
-
-으로 취급해야 한다.
+따라서 현재 Day 5의 `FTM0_CH1 PWM` 문맥에서는 `FTM0_QDCTRL`에 의존하는 설계를 추가하지 않는다. 실제 QD 실습에 들어가기 전에 대상 Instance의 Rev.14.2 지원 여부와 Pin MUX를 다시 확인한다.
 
 ---
 
@@ -774,7 +763,7 @@ CHnFVAL = 2
 
 ## 26. Channel Input Filter 정확한 Delay
 
-## Filter Disabled
+### Filter Disabled
 
 ### `FLTPS = 0`
 
@@ -790,7 +779,7 @@ CHnFVAL = 2
 1 × FTM Filter Clock Rising Edge
 ```
 
-## Filter Enabled (`CHnFVAL != 0`)
+### Filter Enabled (`CHnFVAL != 0`)
 
 ### `FLTPS = 0`
 
@@ -1049,7 +1038,7 @@ Fault Pin / Internal Source
 
 ## 37. Fault Filter Delay
 
-## Filter Disabled
+### Filter Disabled
 
 조건:
 
@@ -1074,7 +1063,7 @@ Fault Edge → Safe Output
 1 FTM Filter Clock Rising Edge
 ```
 
-## Filter Enabled
+### Filter Enabled
 
 조건:
 
@@ -2025,7 +2014,7 @@ COMBINE.FAULTEN0 = 0
 
 ## 79. Debugger에서 확인할 Fault/Filter Reference Field
 
-## FMS
+### FMS
 
 기본:
 
@@ -2036,7 +2025,7 @@ FAULTIN = 0
 FAULTF3:0 = 0
 ```
 
-## FILTER
+### FILTER
 
 ```text
 CH0FVAL = 0
@@ -2045,7 +2034,7 @@ CH2FVAL = 0
 CH3FVAL = 0
 ```
 
-## FLTCTRL
+### FLTCTRL
 
 ```text
 FSTATE = 0
@@ -2054,7 +2043,7 @@ FFLTR3:0EN = 0
 FAULT3:0EN = 0
 ```
 
-## CONF
+### CONF
 
 ```text
 ITRIGR = 0
@@ -2064,7 +2053,7 @@ BDMMODE = 00
 LDFQ = 0
 ```
 
-## FLTPOL
+### FLTPOL
 
 ```text
 FLT3:0POL = 0
@@ -2222,7 +2211,7 @@ LED 수준에서만 안전하게 수행한다.
 
 ## 85. 자주 발생하는 오해
 
-## 오해 1
+### 오해 1
 
 ```text
 FAULTF=1
@@ -2235,7 +2224,7 @@ FAULTF=1
 
 ---
 
-## 오해 2
+### 오해 2
 
 ```text
 FSTATE=1
@@ -2252,7 +2241,7 @@ FSTATE=1 → High-Z
 
 ---
 
-## 오해 3
+### 오해 3
 
 ```text
 POL = Fault Input Polarity
@@ -2267,7 +2256,7 @@ FLTPOL → Fault Input
 
 ---
 
-## 오해 4
+### 오해 4
 
 ```text
 FILTER가 CH0~CH7 모두 존재
@@ -2279,7 +2268,7 @@ Channel Input Filter는 CH0~CH3만.
 
 ---
 
-## 오해 5
+### 오해 5
 
 ```text
 FTM0에도 QDCTRL Offset이 보이니 Encoder 사용 가능
@@ -2291,7 +2280,7 @@ S32K144 FTM0은 Quadrature Decoder 미지원.
 
 ---
 
-## 오해 6
+### 오해 6
 
 ```text
 Breakpoint 걸어도 PWM은 항상 같은 방식으로 계속 동작
@@ -2303,7 +2292,7 @@ Breakpoint 걸어도 PWM은 항상 같은 방식으로 계속 동작
 
 ---
 
-## 오해 7
+### 오해 7
 
 ```text
 LDFQ=3 → 3번마다 Reload
@@ -2468,7 +2457,7 @@ CONF.BDMMODE
 
 ## 89. Source Revision에서 추가 확인된 중요한 점
 
-## S32K144 FTM0 Quadrature Decoder
+### S32K144 FTM0 Quadrature Decoder
 
 2016 Generic Register 설명만 읽으면 QDCTRL을 모든 FTM에 적용할 수 있다고 오해하기 쉽다.
 
@@ -2532,8 +2521,8 @@ Chip-specific FTM information
 11. `FFVAL=0`, `FFLTR0EN=1`이면 Fault Filter가 실제로 동작하는가?
 12. `FAULT0EN=1`만 설정하면 CH1 PWM이 자동 Safe State로 가는가?
 13. `FLTPOL`과 `POL`을 비교하라.
-14. S32K144에서 Quadrature Decoder를 사용할 수 있는 FTM Instance는?
-15. 왜 FTM0_QDCTRL에 의존하면 안 되는가?
+14. 현재 source analysis에서 Quadrature Decoder 지원 대상으로 분류된 FTM Instance는?
+15. Rev.14.2 직접 확인 전 FTM0_QDCTRL에 의존하면 안 되는 이유는?
 16. `QUADMODE=0`과 `QUADMODE=1`의 차이는?
 17. `QUADIR`은 Control Bit인가 Status Bit인가?
 18. `BDMMODE=00`에서 Breakpoint를 걸면 PWM LED가 특정 Level로 멈출 수 있는 이유는?
@@ -2584,21 +2573,14 @@ Multi-FTM Time Base
 
 Fault/Filter Reference까지 완료하면 FTM의 주요 Register 1차 구조는 전부 연결된다.
 
-다음 단계는:
-
-```text
-Current RTD / Header Mapping and verification
-```
-
-이다.
-
-Stage 4에서는 실제 현재 프로젝트 Header 기준으로:
+현재 남은 핵심 검증은 다음과 같다.
 
 ```text
 Hardware Register Name
 ↔ Current RTD struct/member
-↔ Current macro
-↔ Compiler 결과
+↔ Current macro / selected preprocessor branch
+↔ Rev.14.2 definition
+↔ Debugger / waveform observation
 ```
 
-를 확정하고, Day 5 검증 코드를 실제 Build 가능한 형태로 정리한다.
+기본 PWM Build/Board Run은 이미 관련 Lab/Example에서 확인했지만, Fault/Filter/Quadrature와 고급 동기화 기능은 Runtime 검증 전까지 Reference-only 상태로 유지한다.

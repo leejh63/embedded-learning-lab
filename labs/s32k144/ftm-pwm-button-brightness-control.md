@@ -51,6 +51,9 @@ Active-Low Green LED
 - [GPIO Pin Control과 Register 구조](../../curriculum/s32k144/gpio/gpio-registers-and-pin-control.md)
 - [실행 코드](../../examples/s32k144/ftm-pwm-button-brightness-control/main.c)
 - [Example 설명](../../examples/s32k144/ftm-pwm-button-brightness-control/README.md)
+- [FTM Core Registers](../../curriculum/s32k144/register-reference/ftm-core-registers.md)
+- [FTM PWM / Synchronization / Output Registers](../../curriculum/s32k144/register-reference/ftm-pwm-sync-output-registers.md)
+- [FTM Document Index](../../references/s32k144-ftm-document-index.md)
 
 ---
 
