@@ -20,3 +20,4 @@
 - [Clock and LPIT Polling RGB Mode](s32k144/clock-lpit-polling-rgb-mode/)
 - [LPIT Interrupt](s32k144/lpit-interrupt/)
 - [eDMA Software-Triggered Memory Copy](s32k144/edma-software-trigger-memory-copy/)
+- [FTM PWM Button Brightness Control](s32k144/ftm-pwm-button-brightness-control/)
