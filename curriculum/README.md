@@ -28,6 +28,12 @@
 - FTM
   - [FTM Counter, Channel and PWM](s32k144/ftm/ftm-counter-channel-and-pwm.md)
   - [FTM Input Capture, Output Compare and Events](s32k144/ftm/ftm-input-capture-output-compare-and-events.md)
+- ADC
+  - [ADC Hardware Fundamentals](s32k144/adc/adc-hardware-fundamentals.md)
+  - [ADC Trigger, Polling and Interrupt](s32k144/adc/adc-trigger-polling-and-interrupt.md)
+  - [ADC DMAMUX and eDMA Pipeline](s32k144/adc/adc-dmamux-edma-pipeline.md)
+  - [ADC to PWM Scaling and Moving Average](s32k144/adc/adc-pwm-scaling-and-moving-average.md)
+  - [ADC Verification and Troubleshooting](s32k144/adc/adc-verification-and-troubleshooting.md)
 - Register Reference
   - [S32K144 Register Reference](s32k144/register-reference/README.md)
   - [Register Master Index](s32k144/register-reference/register-index.md)
@@ -35,5 +41,7 @@
   - [FTM Core Registers](s32k144/register-reference/ftm-core-registers.md)
   - [FTM PWM / Synchronization / Output Registers](s32k144/register-reference/ftm-pwm-sync-output-registers.md)
   - [FTM Fault / Filter / Configuration Registers](s32k144/register-reference/ftm-fault-filter-config-registers.md)
+  - [ADC Core Conversion Registers](s32k144/register-reference/adc-core-conversion-registers.md)
+  - [ADC Control, Compare and Calibration Registers](s32k144/register-reference/adc-control-calibration-registers.md)
 
 주제가 실제로 추가될 때 필요한 하위 디렉터리를 생성합니다.
