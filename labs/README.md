@@ -16,3 +16,4 @@
 - [LPIT Interrupt](s32k144/lpit-interrupt.md)
 - [eDMA Software-Triggered Memory Copy](s32k144/edma-software-trigger-memory-copy.md)
 - [FTM PWM Button Brightness Control](s32k144/ftm-pwm-button-brightness-control.md)
+- [ADC to PWM Potentiometer Brightness Control](s32k144/adc-pwm-potentiometer-brightness-control.md)
