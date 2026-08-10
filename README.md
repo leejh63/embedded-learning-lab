@@ -115,6 +115,21 @@ S32K344는 S32K3 계열이므로 S32K144용 S32K1 RTD 설정과 API를 그대로
 
 현재 Day 5 FTM 학습은 FTM0_CH1을 이용한 PTD16 PWM 출력과 SW2 기반 5단계 밝기 제어까지 Build/Board 동작을 확인했다. Register Snapshot과 실제 1 kHz/Duty 파형 계측, Input Capture/Output Compare/Fault/Synchronization Runtime 검증은 후속 범위다.
 
+### ADC / PWM
+
+- Hardware: [ADC Hardware Fundamentals](curriculum/s32k144/adc/adc-hardware-fundamentals.md)
+- Core Register: [ADC Core Conversion Registers](curriculum/s32k144/register-reference/adc-core-conversion-registers.md)
+- Control/Calibration: [ADC Control, Compare and Calibration Registers](curriculum/s32k144/register-reference/adc-control-calibration-registers.md)
+- Trigger/Interrupt: [ADC Trigger, Polling and Interrupt](curriculum/s32k144/adc/adc-trigger-polling-and-interrupt.md)
+- DMA: [ADC DMAMUX and eDMA Pipeline](curriculum/s32k144/adc/adc-dmamux-edma-pipeline.md)
+- Scaling/Filter: [ADC to PWM Scaling and Moving Average](curriculum/s32k144/adc/adc-pwm-scaling-and-moving-average.md)
+- 실습: [ADC to PWM Potentiometer Brightness Control Lab](labs/s32k144/adc-pwm-potentiometer-brightness-control.md)
+- 코드: [ADC to PWM Potentiometer Brightness Control Example](examples/s32k144/adc-pwm-potentiometer-brightness-control/)
+- 자료: [S32K144 ADC Document Index](references/s32k144-adc-document-index.md)
+
+현재 ADC 학습은 PTC14 Potentiometer → ADC0 → FTM0_CH1 PWM → PTD16 LED 기능 동작까지 확인했다.
+실제 VREFH와 PWM 파형, ADC 정확도, Interrupt/DMA/Hardware Trigger는 후속 검증 범위다.
+
 ### S32K144 Register Reference
 
 실습과 독립적으로 누적 관리하는 Register/Field/Raw Value 기준선입니다.
