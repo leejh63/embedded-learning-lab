@@ -16,7 +16,7 @@ verification:
   hardware_tested: false
   measured: false
   fault_tested: false
-last_verified: 2026-08-09
+last_verified: 2026-08-11
 ---
 # S32K144 Register Reference
 
@@ -58,6 +58,8 @@ Debugging 문서     → 실제 실패 현상, 원인, 관찰값과 해결 과�
 | [FTM Core Registers](ftm-core-registers.md) | Counter, Channel, PWM core register lookup |
 | [FTM PWM / Synchronization / Output Registers](ftm-pwm-sync-output-registers.md) | Buffer, synchronization, complementary PWM, deadtime, output control lookup |
 | [FTM Fault / Filter / Configuration Registers](ftm-fault-filter-config-registers.md) | Fault, filter, quadrature, debug, global time base lookup |
+| [ADC Core Conversion Registers](adc-core-conversion-registers.md) | PCC ADC0, SC1n, CFG1, CFG2, Rn과 기본 변환 경로 lookup |
+| [ADC Control / Compare / Calibration Registers](adc-control-calibration-registers.md) | SC2, SC3, compare, calibration과 offset/gain register lookup |
 | [NVIC / SCB / Vector Table](nvic-scb-vector-table.md) | Cortex-M interrupt controller와 VTOR lookup |
 | [Startup / SIM / Assembly](startup-sim-and-assembly.md) | Startup에서 관찰된 symbol과 chip-specific 항목 |
 | [Raw Value Catalog](raw-value-catalog.md) | Raw hexadecimal value 빠른 역조회 |
@@ -77,8 +79,15 @@ Debugging 문서     → 실제 실패 현상, 원인, 관찰값과 해결 과�
 - [DMAMUX and Peripheral DMA Requests](../edma/dmamux-and-peripheral-dma-requests.md)
 - [FTM Counter, Channel and PWM](../ftm/ftm-counter-channel-and-pwm.md)
 - [FTM Input Capture, Output Compare and Events](../ftm/ftm-input-capture-output-compare-and-events.md)
+- [ADC Hardware Fundamentals](../adc/adc-hardware-fundamentals.md)
+- [ADC Trigger, Polling and Interrupt](../adc/adc-trigger-polling-and-interrupt.md)
+- [ADC DMAMUX and eDMA Pipeline](../adc/adc-dmamux-edma-pipeline.md)
+- [ADC to PWM Scaling and Moving Average](../adc/adc-pwm-scaling-and-moving-average.md)
+- [ADC Verification and Troubleshooting](../adc/adc-verification-and-troubleshooting.md)
 - [FTM PWM Button Brightness Control Lab](../../../labs/s32k144/ftm-pwm-button-brightness-control.md)
 - [FTM PWM Example](../../../examples/s32k144/ftm-pwm-button-brightness-control/)
+- [ADC to PWM Potentiometer Brightness Control Lab](../../../labs/s32k144/adc-pwm-potentiometer-brightness-control.md)
+- [ADC to PWM Potentiometer Brightness Control Example](../../../examples/s32k144/adc-pwm-potentiometer-brightness-control/)
 - [eDMA Software-Triggered Memory Copy Lab](../../../labs/s32k144/edma-software-trigger-memory-copy.md)
 - [eDMA Software-Triggered Memory Copy Example](../../../examples/s32k144/edma-software-trigger-memory-copy/)
 - [GPIO Input and Output Polling Lab](../../../labs/s32k144/gpio-input-output-polling.md)
@@ -86,6 +95,7 @@ Debugging 문서     → 실제 실패 현상, 원인, 관찰값과 해결 과�
 - [공식 자료 인덱스](../../../references/s32k144-register-document-index.md)
 - [eDMA 자료 인덱스](../../../references/s32k144-edma-document-index.md)
 - [FTM 자료 인덱스](../../../references/s32k144-ftm-document-index.md)
+- [ADC 자료 인덱스](../../../references/s32k144-adc-document-index.md)
 
 ## 추적 규칙
 
