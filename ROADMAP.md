@@ -40,12 +40,25 @@
 
 ## Phase 4. UART, SPI 및 CAN
 
-- [ ] UART Baud Rate
+- [x] UART Frame, 8-N-1, Baud Rate와 Oversampling
+- [x] S32K144 LPUART1 Polling 기반 한 글자 Board Control
+- [ ] UART Non-blocking / Interrupt / Ring Buffer Target 구현
+- [ ] UART DMA Target 구현
+- [ ] UART Line Command Target 통합
 - [ ] SPI CPOL과 CPHA
 - [ ] Logic Analyzer 분석
 - [ ] CAN Bit Timing
 - [ ] CAN Transceiver와 종단 저항
 - [ ] Error Frame과 Bus-off
+
+UART 관련 문서:
+
+- [UART Document Index](references/s32k144-uart-document-index.md)
+- [UART Command Board Control Lab](labs/s32k144/uart-command-board-control.md)
+- [UART Command Board Control Example](examples/s32k144/uart-command-board-control/)
+
+`Logic Analyzer 분석`, UART IRQ/DMA Target Runtime, line-command Target integration은
+현재 완료 처리하지 않는다.
 
 ## Phase 5. DMA, Memory 및 Boot
 

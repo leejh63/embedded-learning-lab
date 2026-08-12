@@ -22,3 +22,4 @@
 - [eDMA Software-Triggered Memory Copy](s32k144/edma-software-trigger-memory-copy/)
 - [FTM PWM Button Brightness Control](s32k144/ftm-pwm-button-brightness-control/)
 - [ADC to PWM Potentiometer Brightness Control](s32k144/adc-pwm-potentiometer-brightness-control/)
+- [UART One-Character Command Board Control](s32k144/uart-command-board-control/)

@@ -34,6 +34,15 @@
   - [ADC DMAMUX and eDMA Pipeline](s32k144/adc/adc-dmamux-edma-pipeline.md)
   - [ADC to PWM Scaling and Moving Average](s32k144/adc/adc-pwm-scaling-and-moving-average.md)
   - [ADC Verification and Troubleshooting](s32k144/adc/adc-verification-and-troubleshooting.md)
+- UART / LPUART
+  - [UART Frame, Signal and Timing Fundamentals](s32k144/uart/uart-frame-signal-and-timing.md)
+  - [S32K144 EVB LPUART Routing and OpenSDA](s32k144/uart/s32k144-evb-lpuart-routing-and-opensda.md)
+  - [LPUART Clock, Baud, Oversampling and Resynchronization](s32k144/uart/lpuart-clock-baud-oversampling-and-resynchronization.md)
+  - [LPUART TX/RX Data Path and Status Semantics](s32k144/uart/lpuart-tx-rx-data-path-and-status.md)
+  - [LPUART Polling, Super-Loop Limits and Error-Aware Receive](s32k144/uart/lpuart-polling-and-error-handling.md)
+  - [LPUART FIFO, Interrupt Service and Software Ring Buffers](s32k144/uart/lpuart-fifo-interrupt-and-ring-buffer.md)
+  - [LPUART DMA Integration, Fixed-Block Transfer and Ping-Pong Buffering](s32k144/uart/lpuart-dma-integration-and-buffering.md)
+  - [UART Command Layer and Fixed-Buffer Line Parser](s32k144/uart/uart-command-and-line-parser.md)
 - Register Reference
   - [S32K144 Register Reference](s32k144/register-reference/README.md)
   - [Register Master Index](s32k144/register-reference/register-index.md)
@@ -43,5 +52,7 @@
   - [FTM Fault / Filter / Configuration Registers](s32k144/register-reference/ftm-fault-filter-config-registers.md)
   - [ADC Core Conversion Registers](s32k144/register-reference/adc-core-conversion-registers.md)
   - [ADC Control, Compare and Calibration Registers](s32k144/register-reference/adc-control-calibration-registers.md)
+  - [LPUART BAUD and CTRL Registers](s32k144/register-reference/lpuart-baud-control-registers.md)
+  - [LPUART STAT, DATA, FIFO and WATER Registers](s32k144/register-reference/lpuart-status-data-fifo-registers.md)
 
 주제가 실제로 추가될 때 필요한 하위 디렉터리를 생성합니다.
