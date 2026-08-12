@@ -100,7 +100,9 @@ S32K344는 S32K3 계열이므로 S32K144용 S32K1 RTD 설정과 API를 그대로
 - 레지스터: [eDMA / DMAMUX Register Reference](curriculum/s32k144/register-reference/edma-dmamux-registers.md)
 - 자료: [S32K144 eDMA Document Index](references/s32k144-edma-document-index.md)
 
-현재 eDMA 학습은 Software-triggered Memory-to-Memory를 중심으로 한다. Peripheral-triggered DMA, 실제 DMAMUX Request Source, DMA Interrupt, Scatter-Gather/BWC 실측은 후속 검증 범위다.
+현재 eDMA 학습은 Software-triggered Memory-to-Memory를 중심으로 한다.
+Peripheral-triggered DMA는 UART/ADC 학습에서 구조를 확장해 다루지만
+실제 Peripheral Request Source와 DMA Runtime 검증은 별도 상태로 관리한다.
 
 ### FTM / PWM
 
@@ -113,7 +115,10 @@ S32K344는 S32K3 계열이므로 S32K144용 S32K1 RTD 설정과 API를 그대로
 - Fault/Filter Register: [FTM Fault, Filter and Configuration Registers](curriculum/s32k144/register-reference/ftm-fault-filter-config-registers.md)
 - 자료: [S32K144 FTM Document Index](references/s32k144-ftm-document-index.md)
 
-현재 Day 5 FTM 학습은 FTM0_CH1을 이용한 PTD16 PWM 출력과 SW2 기반 5단계 밝기 제어까지 Build/Board 동작을 확인했다. Register Snapshot과 실제 1 kHz/Duty 파형 계측, Input Capture/Output Compare/Fault/Synchronization Runtime 검증은 후속 범위다.
+현재 Day 5 FTM 학습은 FTM0_CH1을 이용한 PTD16 PWM 출력과 SW2 기반
+5단계 밝기 제어까지 Build/Board 동작을 확인했다. Register Snapshot과 실제
+1 kHz/Duty 파형 계측, Input Capture/Output Compare/Fault/Synchronization
+Runtime 검증은 후속 범위다.
 
 ### ADC / PWM
 
@@ -127,8 +132,35 @@ S32K344는 S32K3 계열이므로 S32K144용 S32K1 RTD 설정과 API를 그대로
 - 코드: [ADC to PWM Potentiometer Brightness Control Example](examples/s32k144/adc-pwm-potentiometer-brightness-control/)
 - 자료: [S32K144 ADC Document Index](references/s32k144-adc-document-index.md)
 
-현재 ADC 학습은 PTC14 Potentiometer → ADC0 → FTM0_CH1 PWM → PTD16 LED 기능 동작까지 확인했다.
-실제 VREFH와 PWM 파형, ADC 정확도, Interrupt/DMA/Hardware Trigger는 후속 검증 범위다.
+현재 ADC 학습은 PTC14 Potentiometer → ADC0 → FTM0_CH1 PWM → PTD16 LED
+기능 동작까지 확인했다. 실제 VREFH와 PWM 파형, ADC 정확도,
+Interrupt/DMA/Hardware Trigger는 후속 검증 범위다.
+
+### UART / LPUART
+
+- Frame/Signal: [UART Frame, Signal and Timing Fundamentals](curriculum/s32k144/uart/uart-frame-signal-and-timing.md)
+- EVB 경로: [S32K144 EVB LPUART Routing and OpenSDA](curriculum/s32k144/uart/s32k144-evb-lpuart-routing-and-opensda.md)
+- Clock/Baud: [LPUART Clock, Baud, Oversampling and Resynchronization](curriculum/s32k144/uart/lpuart-clock-baud-oversampling-and-resynchronization.md)
+- TX/RX 내부: [LPUART TX/RX Data Path and Status Semantics](curriculum/s32k144/uart/lpuart-tx-rx-data-path-and-status.md)
+- Polling: [LPUART Polling, Super-Loop Limits and Error-Aware Receive](curriculum/s32k144/uart/lpuart-polling-and-error-handling.md)
+- FIFO/IRQ/Ring: [LPUART FIFO, Interrupt Service and Software Ring Buffers](curriculum/s32k144/uart/lpuart-fifo-interrupt-and-ring-buffer.md)
+- DMA: [LPUART DMA Integration, Fixed-Block Transfer and Ping-Pong Buffering](curriculum/s32k144/uart/lpuart-dma-integration-and-buffering.md)
+- Command/Parser: [UART Command Layer and Fixed-Buffer Line Parser](curriculum/s32k144/uart/uart-command-and-line-parser.md)
+- BAUD/CTRL Register: [LPUART BAUD and CTRL Registers](curriculum/s32k144/register-reference/lpuart-baud-control-registers.md)
+- STAT/DATA/FIFO/WATER Register: [LPUART STAT, DATA, FIFO and WATER Registers](curriculum/s32k144/register-reference/lpuart-status-data-fifo-registers.md)
+- 실습: [UART One-Character Command Board Control Lab](labs/s32k144/uart-command-board-control.md)
+- 코드: [UART One-Character Command Board Control Example](examples/s32k144/uart-command-board-control/)
+- 자료: [S32K144 UART Document Index](references/s32k144-uart-document-index.md)
+
+현재 Day 7 UART 기준 코드는 `LPUART1`, `PTC6 RX`, `PTC7 TX`,
+9600 baud, 8-N-1, Blocking Polling으로 `1/0/t/s/h` Blue LED 제어까지
+Build/Board 기능 동작을 확인했다.
+
+FIFO/Interrupt/Ring Buffer와 UART DMA는 학습 설계 문서까지 정리했지만
+Target Runtime 검증은 아직 수행하지 않았다. Stage 13 line parser core는
+Host GCC test PASS 기록이 있으나 S32K144 Target integration은 미검증이다.
+Oscilloscope/Logic Analyzer 측정과 Hardware Debugging은 이번 Day 7
+GitHub 반영 범위에서 제외했다.
 
 ### S32K144 Register Reference
 
@@ -139,7 +171,8 @@ S32K344는 S32K3 계열이므로 S32K144용 S32K1 RTD 설정과 API를 그대로
 - [Open Issues](curriculum/s32k144/register-reference/open-issues.md)
 - [Register Document Index](references/s32k144-register-document-index.md)
 
-기존 항목은 `baseline-import`로 관리하며, 새 학습에서 기존 항목이 재사용되어도 최초 추적점을 과거 Day/과제 번호로 소급 변경하지 않습니다.
+기존 항목은 `baseline-import`로 관리하며, 새 학습에서 기존 항목이 재사용되어도
+최초 추적점을 과거 Day/과제 번호로 소급 변경하지 않습니다.
 
 ## 주요 학습 범위
 

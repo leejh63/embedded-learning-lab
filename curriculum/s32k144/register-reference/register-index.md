@@ -16,13 +16,15 @@ verification:
   hardware_tested: false
   measured: false
   fault_tested: false
-last_verified: 2026-08-09
+last_verified: 2026-08-12
 ---
 # S32K144 Register Master Index
 
-이 Index는 **설명 깊이(Coverage)** 와 **검증 상태(Verification)** 를 분리해 추적한다. `Detailed`는 검증 완료를 뜻하지 않는다.
+이 Index는 **설명 깊이(Coverage)** 와 **검증 상태(Verification)** 를 분리해 추적한다.
+`Detailed`는 검증 완료를 뜻하지 않는다.
 
-현재 Dictionary에서 이관한 모든 기존 항목의 `Tracking origin`은 `baseline-import`다. 과거 Day 실습 번호를 소급하여 최초 출처로 지정하지 않는다. 앞으로 새 항목이 추가될 때부터 날짜와 실제 출처를 기록한다.
+기존 Dictionary에서 이관한 항목의 `Tracking origin`은 `baseline-import`다.
+새 학습에서 처음 추가되는 Peripheral/Register는 실제 추가 날짜와 source를 기록한다.
 
 ## 상태 값
 
@@ -32,10 +34,10 @@ last_verified: 2026-08-09
 | Document | `verified`, `partial`, `pending`, `n/a` | 공식 문서 직접 대조 상태 |
 | Header | `verified`, `partial`, `pending`, `n/a` | 현재 RTD/CMSIS Header 직접 확인 상태 |
 | Runtime | `observed`, `code-used`, `supplied`, `not-used`, `n/a` | 코드/Debugger/입력 자료에서의 관찰 상태 |
-| Scope | `generic`, `core`, `device`, `project`, `mixed` | 설명이 적용되는 범위 |
-| Tracking origin | `baseline-import` 또는 `YYYY-MM-DD / source` | Reference에 들어온 추적 시작점 |
+| Scope | `generic`, `core`, `device`, `project`, `mixed` | 설명 적용 범위 |
+| Tracking origin | `baseline-import` 또는 `YYYY-MM-DD / source` | Reference 추적 시작점 |
 
-Issue 칸에는 `OPEN-*`, `PROJECT-*`, `CORRECTION-*` ID만 기록한다. 단순 메모는 해당 문서나 Issue 본문으로 이동한다.
+Issue 칸에는 `OPEN-*`, `PROJECT-*`, `CORRECTION-*` ID를 기록한다.
 
 ## SCG
 
@@ -56,8 +58,10 @@ Issue 칸에는 `OPEN-*`, `PROJECT-*`, `CORRECTION-*` ID만 기록한다. 단순
 |---|---|---|---|---|---|---|---|
 | PCC PORTC/PORTD `CGC` | Detailed | partial | pending | code-used | device | baseline-import | `OPEN-002` |
 | PCC LPIT `PCS/CGC` | Detailed | pending | pending | code-used | device | baseline-import | `OPEN-002` |
+| PCC LPUART1 `PCS/CGC` | Detailed | pending | partial | code-used | device | 2026-08-12 / Day 7 UART source | `OPEN-009` |
 | `PORTC_PCR12` | Detailed | partial | pending | code-used | device | baseline-import | - |
 | `PORTC_PCR13` | Detailed | partial | pending | code-used | device | baseline-import | - |
+| `PORTC_PCR6/7` LPUART1 MUX | Detailed | pending | partial | code-used | device | 2026-08-12 / Day 7 UART source | `OPEN-009` |
 | `PORTD_PCR0/15/16` | Detailed | partial | pending | code-used | device | baseline-import | - |
 | GPIO `PDDR` | Detailed | partial | pending | code-used | device | baseline-import | - |
 | GPIO `PDIR` | Detailed | partial | pending | code-used | device | baseline-import | - |
@@ -127,6 +131,26 @@ Issue 칸에는 `OPEN-*`, `PROJECT-*`, `CORRECTION-*` ID만 기록한다. 단순
 | `C1SC @ +0x14`, `C1V @ +0x18` offset access | Detailed | partial | n/a | observed | device | 2026-08-09 / Day 5 verified code | `OPEN-007` |
 | `FTM_MODE_WPDIS_MASK`, `FTM_SC_PWMEN1_MASK`, `FTM_SC_PS()`, `FTM_SC_CLKS()` | Partial | n/a | verified | code-used | project | 2026-08-09 / Day 5 verified code | `OPEN-007` |
 
+## LPUART
+
+| Item | Coverage | Document | Header | Runtime | Scope | Tracking origin | Issue |
+|---|---|---|---|---|---|---|---|
+| `LPUART_BAUD.OSR/SBR/SBNS/BOTHEDGE/RESYNCDIS` | Detailed | pending | partial | code-used | device | 2026-08-12 / Day 7 UART source | `OPEN-009` |
+| `LPUART_BAUD.TDMAE/RDMAE/RIDMAE` | Detailed | pending | pending | not-used | device | 2026-08-12 / Day 7 UART source | `OPEN-009` |
+| `LPUART_BAUD` match/edge-related fields | Partial | pending | pending | not-used | device | 2026-08-12 / Day 7 UART source | `OPEN-009` |
+| `LPUART_CTRL.TE/RE` | Detailed | pending | partial | code-used | device | 2026-08-12 / Day 7 UART source | `OPEN-009` |
+| `LPUART_CTRL` frame/parity fields | Detailed | pending | partial | code-used | device | 2026-08-12 / Day 7 UART source | `OPEN-009` |
+| `LPUART_CTRL` IRQ enable fields | Detailed | pending | pending | not-used | device | 2026-08-12 / Day 7 UART source | `OPEN-009` |
+| `LPUART_CTRL` loop/polarity/wake fields | Partial | pending | pending | not-used | device | 2026-08-12 / Day 7 UART source | `OPEN-009` |
+| `LPUART_STAT.TDRE/RDRF/OR` | Detailed | pending | partial | code-used | device | 2026-08-12 / Day 7 UART source | `OPEN-009` |
+| `LPUART_STAT.TC/RAF/NF/FE/PF/IDLE` | Detailed | pending | pending | supplied | device | 2026-08-12 / Day 7 UART source | `OPEN-009` |
+| `LPUART_STAT` event/RW-control fields | Partial | pending | pending | not-used | device | 2026-08-12 / Day 7 UART source | `OPEN-009` |
+| `LPUART_DATA` TX-write / RX-read semantic | Detailed | pending | partial | code-used | device | 2026-08-12 / Day 7 UART source | `OPEN-009` |
+| `LPUART_DATA` receive metadata / extended bits | Partial | pending | pending | not-used | device | 2026-08-12 / Day 7 UART source | `OPEN-009` |
+| `LPUART_FIFO` capability/enable/empty/flush/error | Detailed | pending | pending | not-used | device | 2026-08-12 / Day 7 UART source | `OPEN-009` |
+| `LPUART_WATER.RXCOUNT/RXWATER/TXCOUNT/TXWATER` | Detailed | pending | pending | not-used | device | 2026-08-12 / Day 7 UART source | `OPEN-009` |
+| `IP_LPUART1` instance symbol | Partial | n/a | partial | code-used | project | 2026-08-12 / Day 7 verified code | `OPEN-009` |
+
 ## NVIC / SCB / Vector
 
 | Item | Coverage | Document | Header | Runtime | Scope | Tracking origin | Issue |
@@ -141,7 +165,7 @@ Issue 칸에는 `OPEN-*`, `PROJECT-*`, `CORRECTION-*` ID만 기록한다. 단순
 | VTOR runtime value | Detailed | n/a | n/a | observed | project | baseline-import | `PROJECT-001` |
 | Runtime Vector[64] install | Detailed | n/a | n/a | code-used | project | baseline-import | `PROJECT-001` |
 | `DSB/ISB` after install | Detailed | verified | n/a | code-used | project | baseline-import | `CORRECTION-001` |
-| manual `| 1UL` | Detailed | verified | n/a | code-used | project | baseline-import | `CORRECTION-002` |
+| manual `handler_address | 1UL` | Detailed | verified | n/a | code-used | project | baseline-import | `CORRECTION-002` |
 
 ## SIM / Startup
 
@@ -170,6 +194,10 @@ Issue 칸에는 `OPEN-*`, `PROJECT-*`, `CORRECTION-*` ID만 기록한다. 단순
 | FTM Counter/PWM/Input Capture/Output Compare | Detailed | mixed | [FTM Core](ftm-core-registers.md), [Concept](../ftm/ftm-counter-channel-and-pwm.md) |
 | FTM Write Buffer/Synchronization/Loading Point/Deadtime | Detailed | mixed | [FTM PWM/Sync](ftm-pwm-sync-output-registers.md) |
 | FTM Fault/Filter/Quadrature/Debug | Detailed | device | [FTM Fault/Filter](ftm-fault-filter-config-registers.md) |
+| UART Frame / Async / Oversampling / Resynchronization | Detailed | mixed | [UART Frame](../uart/uart-frame-signal-and-timing.md), [Clock/Baud](../uart/lpuart-clock-baud-oversampling-and-resynchronization.md) |
+| UART TX/RX Buffer / Shift / DATA ownership | Detailed | device | [UART Data Path](../uart/lpuart-tx-rx-data-path-and-status.md) |
+| UART Polling / FIFO / Ring / Interrupt service | Detailed | mixed | [Polling](../uart/lpuart-polling-and-error-handling.md), [FIFO/IRQ/Ring](../uart/lpuart-fifo-interrupt-and-ring-buffer.md) |
+| UART Peripheral-trigger DMA / Ping-Pong ownership | Detailed | mixed | [UART DMA](../uart/lpuart-dma-integration-and-buffering.md) |
 
 ## 향후 추가 대상
 
@@ -177,7 +205,6 @@ Issue 칸에는 `OPEN-*`, `PROJECT-*`, `CORRECTION-*` ID만 기록한다. 단순
 
 ```text
 ADC
-LPUART
 LPSPI
 FlexCAN
 LPTMR
@@ -186,11 +213,10 @@ Flash/FTFC
 RCM/Reset
 ```
 
-사용하지 않은 Peripheral을 미리 수백 개 나열하지 않는다. 신규 항목은 **Reference에 처음 추가된 날짜/출처와 검증 근거**를 함께 기록한다. 관련 Lab이 있으면 별도 링크로 연결하지만 Lab 순서를 Reference의 버전 체계로 사용하지 않는다.
+사용하지 않은 Peripheral을 미리 수백 개 나열하지 않는다. 신규 항목은
+Reference에 처음 추가된 날짜/출처와 검증 근거를 함께 기록한다.
 
 ## Related Evidence Index
-
-기존 baseline 항목의 `Tracking origin`은 변경하지 않고 새 실습/디버깅 자료를 **관련 증거**로 연결한다.
 
 | Item | Related evidence |
 |---|---|
@@ -206,3 +232,7 @@ RCM/Reset
 | FTM core PWM register use | [FTM Core Registers](ftm-core-registers.md), [PWM Lab](../../../labs/s32k144/ftm-pwm-button-brightness-control.md), [Example](../../../examples/s32k144/ftm-pwm-button-brightness-control/), `OPEN-007` |
 | FTM advanced synchronization/output | [FTM PWM / Synchronization / Output Registers](ftm-pwm-sync-output-registers.md), `OPEN-007` |
 | FTM fault/filter/quadrature | [FTM Fault / Filter / Configuration Registers](ftm-fault-filter-config-registers.md), `OPEN-007` |
+| LPUART Polling baseline | [UART Lab](../../../labs/s32k144/uart-command-board-control.md), [Example](../../../examples/s32k144/uart-command-board-control/), [UART Source Index](../../../references/s32k144-uart-document-index.md) |
+| LPUART BAUD/CTRL | [LPUART BAUD/CTRL Reference](lpuart-baud-control-registers.md), `OPEN-009` |
+| LPUART STAT/DATA/FIFO/WATER | [LPUART STAT/DATA/FIFO/WATER Reference](lpuart-status-data-fifo-registers.md), `OPEN-009` |
+| LPUART IRQ/DMA candidates | [FIFO/IRQ/Ring Concept](../uart/lpuart-fifo-interrupt-and-ring-buffer.md), [UART DMA Concept](../uart/lpuart-dma-integration-and-buffering.md), `OPEN-009` |

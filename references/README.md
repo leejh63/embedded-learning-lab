@@ -23,4 +23,5 @@
 - [S32K144 eDMA Document Index](s32k144-edma-document-index.md)
 - [S32K144 FTM Document Index](s32k144-ftm-document-index.md)
 - [S32K144 ADC Document Index](s32k144-adc-document-index.md)
+- [S32K144 UART Document Index](s32k144-uart-document-index.md)
 - [S32K144 Register Document Index](s32k144-register-document-index.md)
